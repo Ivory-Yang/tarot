@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牌面与出处 · RWS 塔罗图鉴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#213e3b;font:16px/1.7 "PingFang SC",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit;border:1px solid #d7d9cf;background:#fffdf8;border-radius:8px;padding:8px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#e1ebe3;border-color:#759887}
+button:focus-visible,a:focus-visible{outline:3px solid #bc893e}
+header{background:#173d39;color:#f8f3df}header>div,main{width:min(1150px,94%);margin:auto;display:flex;gap:28px}
+header>div{align-items:center;padding:21px 0}header button{margin-left:auto;color:#fbedd5;background:none;border-color:#87a39b;font-size:14px}
+header button:hover{color:#173d39}h1,h2,h3,.serif{font-family:Georgia,"Songti SC",serif;margin:0;letter-spacing:.035em}
+h1{font-size:23px}h2{font-size:36px;line-height:1.25}h3{font-size:19px}
+small,.meta,.label,footer{font-size:13px;color:#637873}header small{color:#dcc79d;letter-spacing:.14em}
+main{margin:28px auto 48px;align-items:flex-start}aside{width:265px;position:sticky;top:16px;flex:none}
+input,select{width:100%;margin-bottom:10px;cursor:auto}select{cursor:pointer}nav{overflow:auto;max-height:calc(100vh - 295px);padding-right:5px;margin-top:10px}
+nav button{display:flex;align-items:center;gap:13px;width:100%;margin-bottom:3px;background:transparent;border-color:transparent;text-align:left}
+nav button[aria-pressed=true]{background:#20504a;color:white}nav button[aria-pressed=true] small{color:#ffe2ac}
+nav small{font:13px monospace;min-width:31px}article{flex:1;min-width:0;background:#fffefa;border:1px solid #dddcd1;border-radius:16px;padding:clamp(20px,3vw,40px)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kicker{font-size:12px;letter-spacing:.14em;color:#95662c;font-weight:600;margin-bottom:6px}
+.serif{color:#687875;font-size:18px;font-style:italic;margin-top:3px}a{color:#32645b;text-underline-offset:4px;font-size:14px}
+.switch{display:flex;gap:5px}.switch button{padding:6px 20px}.switch button[aria-pressed=true]{color:white;background:#225049}
+section{margin-top:20px;border-top:1px solid #e1e1d6;padding-top:17px}p{margin:6px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}.reading{padding:15px 18px;background:#f5f5ef;border-radius:10px}
+.reading p+p:before{content:"另一读法　";color:#926131;font-size:13px}.question,.limit{border-left:3px solid #588d7e;padding-left:16px;margin:20px 0 0}
+.limit{border-color:#bd784f;color:#713c27}.limit .label{color:#995b3a}.question p,.limit p{margin:2px 0}.question p{font-weight:500}
+details{margin-top:13px}summary{cursor:pointer;color:#2a665c}details button{font-size:13px}footer{margin-top:24px}
+dialog{border:1px solid #e3ddca;border-radius:16px;width:min(680px,94%);padding:30px;background:#fffdf6;color:inherit}dialog::backdrop{background:#0c26277a}
+@media(max-width:760px){header>div,main{gap:10px}main{display:block;margin-top:12px}h1{font-size:18px}h2{font-size:29px}header>div{padding:12px 0}header small{font-size:10px}
+aside{position:static;width:100%;display:grid;grid-template-columns:1fr 125px;column-gap:8px}nav{display:flex;max-height:none;grid-column:1/-1;margin:0 0 10px}nav button{width:auto;flex:none;padding:6px 11px}nav small,#count{display:none}.pair{grid-template-columns:1fr}.switch button{padding:5px 12px}article{padding:18px}.serif{font-size:15px}}
+#try{margin-left:auto}#open{margin-left:0}header>div{gap:12px}
+.symbol{margin-top:10px;padding:9px 13px;border-left:2px solid #b49e72;background:#faf8f1;font-size:15px}
+.symbol b{display:block;color:#805e2b;font-size:13px}.comp{font-size:15px;margin-top:13px}
+#practice{width:min(790px,96%);padding:0 clamp(17px,4vw,34px) 28px;max-height:92dvh;overflow-wrap:anywhere;overscroll-behavior:contain}
+textarea{display:block;resize:vertical;color:inherit;font:inherit;border:1px solid #c2ccbf;background:#fffefa;width:100%;border-radius:8px;padding:12px;margin:7px 0}
+#practice label{display:block;font-weight:500;margin-top:14px}#practice select{margin:7px 0}
+#practice .primary{background:#194c43;color:white;margin-top:14px;padding:9px 22px}
+#guard{color:#95380b;font-weight:600}#guard:not(:empty){padding:12px 0 0}
+#guard.ok{color:#265e4e}#practice h2{font-size:25px}
+#practice .row{gap:6px;position:sticky;top:0;background:#fffdf6;padding:14px 0 9px;z-index:2;border-bottom:1px solid #deddd5}
+#practice .fine,#practice .meta{font-size:14px;color:#526861}
+#trialbox{background:#f3f2e9;border-radius:9px;padding:9px 12px}#trialbox p{font-size:14px}#trialbox button{padding:7px 10px;font-size:14px;margin:4px 0}
+#recommendation:not(:empty){padding:12px 15px;background:#e7efe8;border-radius:9px;margin:6px 0 12px}
+#recommendation p,#meaning p{font-size:15px;margin:3px 0}
+#meaning b,#sample-hint{color:#805e2b}
+#slots{padding:0;margin:8px 0 0;list-style:none}
+#slots li{display:grid;grid-template-columns:24px minmax(5em,auto) 1fr;gap:8px;align-items:baseline;border-bottom:1px solid #deddd5;padding:7px 0}
+#slots span,#out .index{font:14px Georgia,serif;letter-spacing:.06em;color:#805e2b}
+#slots b{font-size:15px}#slots small{font-size:14px;color:#526861}
+#out{scroll-margin-top:76px;line-height:1.85}
+#out section{margin-top:16px;padding:0;border:0}
+#out .answer{padding:15px 18px;border-radius:10px;background:#e7efe8;font-size:17px;font-weight:500}
+#out .item{padding:20px 0 16px;border-bottom:1px solid #deddd5}
+#out .item .index{margin-right:10px}
+#out .item h3{font-size:21px;margin:3px 0 5px}
+#out .item p,#out .answer,#out .ending{white-space:pre-line}
+#out .orientation{font:14px "PingFang SC",system-ui,sans-serif;margin-left:8px;color:#32645b}
+#out .reverse{color:#92572e}
+#out .ending{margin-top:20px}
+#out .reality{border-left:3px solid #b49e72;padding-left:14px;margin-top:18px}
+#out summary{font-size:15px}#out details p{font-size:15px;margin:12px 0}
+#out .fine{margin:14px 0}
+@media(max-width:530px){#slots li{grid-template-columns:24px 1fr;row-gap:1px}#slots small{grid-column:2}#practice .primary,#again{width:100%}}
+@media(max-width:760px){header>div{flex-wrap:wrap;gap:6px}header button{padding:7px 8px;font-size:13px}header h1{font-size:16px}header small{letter-spacing:.02em}#practice h2{font-size:22px}}
+@media(max-width:380px){header>div>div{width:100%}#try{margin-left:0}}
+</style>
+<header><div><div><small>RIDER · WAITE · SMITH</small><h1>塔罗图鉴　牌面与出处</h1></div><button id="try">试读牌阵</button><button id="open">研究范围</button></div></header>
+<main><aside><input type="search" id="query" aria-label="查牌" placeholder="搜牌名、编号或牌义">
+<select id="group" aria-label="分类"><option value="">全部牌组</option></select>
+<div id="count" class="meta" aria-live="polite"></div><nav aria-label="单牌索引"></nav></aside>
+<article aria-live="polite"></article></main>
+<dialog><div class="row"><h3>七本书的核读范围</h3><button id="close">关闭</button></div>
+<p>本版覆盖 78 张牌的正逆位。图像象征、作者比较和牌位建议由本项目整理。比较只涉及当前展示的读法。图版按原始朝向描述。点击来源可联网查证。</p><div id="sources"></div></dialog>
+<dialog id="practice" aria-labelledby="ptitle">
+<div class="row"><h2 id="ptitle">试读牌阵</h2><button id="done">关闭</button></div>
+<p class="fine">写下一个问题，先看推荐牌阵和每个位置的含义，确认后再抽牌。问题只在本页处理。</p>
+<details id="trialbox"><summary>载入固定示例 · 读研选择、关系变化等</summary>
+<p>示例会替换输入框的内容。前两例保留过去、现在、未来的原牌位。</p>
+<button data-sample="3">读研方向</button> <button data-sample="4">关系变化</button>
+<button data-sample="0">前任点赞</button> <button data-sample="1">回到原团队</button> <button data-sample="2">多题提醒</button></details>
+<label for="prompt">想问什么？</label>
+<textarea id="prompt" rows="3" maxlength="600" placeholder="例如，老同事邀我回原团队，回复前要考虑什么？"></textarea>
+<p id="sample-hint" class="meta"></p>
+<div id="selection">
+<label for="layout">选择牌阵</label><select id="layout" aria-describedby="recommendation meaning"><option value="auto">根据问题自动推荐</option></select>
+<div id="recommendation"></div>
+<div id="meaning"></div>
+<ol id="slots" aria-label="本次牌位顺序"></ol>
+</div>
+<div id="guard" role="status"></div>
+<button id="deal" class="primary">检查问题</button>
+<div id="out" aria-live="polite"></div>
+</dialog>
+<script type="application/json"  id="data">__DATA__</script>
+<script>
+__ENGINE__
+const $=s=>document.querySelector(s), kb=JSON.parse($('#data').textContent), cards=Object.values(kb.cards);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(r,label)=>'<a href="'+esc(r.url)+'" rel="noopener noreferrer" target="_blank">'+esc(label)+(r.page?' · 第 '+r.page+' 页':'')+' ↗</a>';
+const names={W:'韦特 · 传统占义',B:'邦宁 · 单牌课程',D:'迪恩 · 速查册'};
+let current='C06',side='upright';
+for (let g of new Set(cards.map(c=>c.group))) $('#group').add(new Option(g,g));
+$('#sources').innerHTML=Object.values(kb.sources).map(s=>'<section>'+link(s,s.title)+'<p class="meta">'+esc(s.author)+' · '+esc(s.material)+'</p>'+esc(s.use)+'</section>').join('');
+$('#open').onclick=()=>$('dialog').showModal();
+$('#close').onclick=()=>$('dialog').close();
+function show(id){
+ current=id;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===current));
+ const c=kb.cards[id], a=c[side], up=side==='upright';
+ const refs=a.readings.map(r=>'<div class="reading">'+link(r.ref,names[r.ref.source])+r.alternatives.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>').join('');
+ let pairs=kb.contrasts.filter(p=>p.left===id||p.right===id).map(p=>{
+ const other=kb.cards[p.left===id?p.right:p.left];
+ return '<details><summary>'+esc(p.focus)+'　与'+esc(other.name)+'比较</summary><p>'+esc(p.distinction)+'</p><button data-to="'+other.id+'">查阅'+esc(other.name)+' →</button></details>';
+ }).join('');
+ $('article').innerHTML='<div class="row"><div><div class="kicker">'+c.id+'　/　'+esc(c.group)+'</div><h2>'+esc(c.name)+'</h2><div class="serif">'+esc(c.en)+'</div></div>'+
+ '<div class="switch"><button data-side="upright" aria-pressed="'+up+'">正位</button><button data-side="reversed" aria-pressed="'+!up+'">逆位</button></div></div>'+
+ '<section><div class="row"><h3>画面观察</h3>'+link(c.scene.ref,'图版')+'</div><p>'+esc(c.scene.text)+'。</p><div class="label">图像象征 · 编辑观察，按原图方向</div>'+c.symbols.map(s=>'<div class="symbol"><b>'+esc(s.detail)+'</b>'+esc(s.interpretation)+'</div>').join('')+'</section>'+
+ '<section><div class="row"><h3>'+(up?'正位':'逆位')+'读法</h3><span class="meta">不同读法分别参考，不能拼成事件</span></div><div class="pair">'+refs+'</div>'+
+ '<p class="comp"><b>两种读法的区别　</b>'+esc(a.comparison)+'</p>'+
+ (id==='C02'&&!up?'<p class="meta">韦特此条见第三部第 4 节补遗，单牌主条目未单列逆位。</p>':'')+'</section>'+
+ '<div class="question"><div class="label">可以问自己　·　编辑据'+(up?'邦宁':'迪恩')+'拟写</div><p>'+esc(a.reflection.text)+'</p></div>'+
+ '<div class="limit"><div class="label">仅凭此牌不能断言</div><p>'+esc(c.review_only.unsupported_example)+'。</p></div>'+
+ '<section><h3>相近主题辨析</h3><div class="meta">按常见正位作编辑对照，供查阅用</div>'+pairs+'</section>'+
+ '<footer>图像和牌义只提供思考角度。判断一个人的心意或事情的结果，需要另有依据。</footer>';
+}
+function filter(){
+ const q=$('#query').value.trim().toLowerCase(),g=$('#group').value;
+ const list=cards.filter(c=>(!g||g===c.group)&&[c.id,c.name,c.en,...c.aliases,c.scene.text,...c.symbols.flatMap(s=>[s.detail,s.interpretation]),c.upright.comparison,c.reversed.comparison,...[c.upright,c.reversed].flatMap(s=>s.readings.flatMap(r=>r.alternatives))].join(' ').toLowerCase().includes(q));
+ $('#count').textContent='找到 '+list.length+' 张　/　全套 78 张';
+ $('nav').innerHTML=list.map(c=>'<button data-id="'+c.id+'"><small>'+c.id+'</small>'+esc(c.name)+'</button>').join('');
+ if(!list.length){$('article').innerHTML='<h3>没有匹配的牌</h3><p>试试更短的关键词，或切换牌组。</p><button data-reset="1">清空筛选</button>';return}
+ show(list.some(c=>c.id===current)?current:list[0].id);
+ $('nav [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});
+}
+$('#query').oninput=filter;$('#group').onchange=filter;
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.id);window.scrollTo(0,0)}};
+$('article').onclick=e=>{let d=e.target.dataset;if(d.side){side=d.side;show(current);$('button[data-side='+side+']').focus({preventScroll:true})}
+ if(d.to||d.reset){current=d.to||'C06';side='upright';$('#query').value=$('#group').value='';filter();window.scrollTo(0,0)}};
+filter();
+const engine=createReader(kb), promptEl=$('#prompt'), layoutEl=$('#layout'), output=$('#out'), deal=$('#deal'), guard=$('#guard');
+const samples=[
+  {q:'分手后他偶尔点赞，他还喜欢我吗？',spread:'path',cards:['C06','S02','M09']},
+  {q:'老同事邀请我回原团队，回复前要考虑什么？',spread:'path',cards:['C06','S02','M09']},
+  {q:'他还爱我吗？我们会复合吗？'},
+  {q:'我该选择 Finance 还是 Embodied AI 方向读研，各自会带来怎么样的日常体验？',spread:'time',cards:['C01-','P03','M14']},
+  {q:'这段男女朋友关系什么时候可能结束？',spread:'time',cards:['S14-','M05-','M08']}
+];
+const serial=i=>String(i+1).padStart(2,'0');
+const orientation=c=>c.side==='upright'?'正位':'逆位';
+let checked=null,example=null;
+for(const [key,val] of Object.entries(kb.spreads)) layoutEl.add(new Option(val.name+' · '+val.positions.length+' 张',key));
+
+function trialPlan(){
+  const q=promptEl.value.trim(), advice=engine.recommend(q);
+  const spread=layoutEl.value==='auto' ? advice.spread : layoutEl.value;
+  return {q,advice,spread};
+}
+
+function preview({advice,spread}){
+  const chosen=kb.spreads[spread], suggested=kb.spreads[advice.spread];
+  $('#selection').hidden=advice.status==='split';
+  $('#recommendation').innerHTML='';
+  $('#slots').innerHTML='';
+  $('#meaning').textContent='';
+  if(advice.status==='split')return;
+  if(advice.status==='ready'){
+    const label=example?'重新抽牌时建议':'推荐牌阵';
+    $('#recommendation').innerHTML='<b>'+label+' · '+esc(suggested.name)+' · '+suggested.positions.length+' 张</b><p>'+esc(advice.reason)+'</p>';
+  }
+  if(!chosen)return;
+  const comparison=['choice','compare'].includes(spread);
+  const names=advice.options||[];
+  let heading=example?'固定示例保留原阵':layoutEl.value==='auto'?'本次牌位':'手动选择';
+  let note='';
+  if(suggested && advice.spread!==spread){
+    if(spread==='time'&&['compare','choice'].includes(advice.spread))
+      note='这里按时间读选择标准的变化。三张牌没有分别分配给两个选项。';
+    else if(spread==='time'&&advice.spread==='timing')
+      note='这里按过去、现在、未来看变化，未来位只读趋势，不换算成日期。';
+    else note='以下牌位按当前选择解释。';
+  }
+  if(comparison) note=names.length===2?'选项一为「'+names[0]+'」，选项二为「'+names[1]+'」。请核对顺序。':'请按顺序明确两个选项，再比较两条路径。';
+  $('#meaning').innerHTML='<b>'+heading+' · '+esc(chosen.name)+'</b>'+
+    (chosen.purpose?'<p>'+esc(chosen.purpose)+'</p>':'')+
+    (note?'<p class="fine">'+esc(note)+'</p>':'');
+  $('#slots').innerHTML=chosen.positions.map(([slot,meaning],i)=>'<li><span>'+serial(i)+'</span><b>'+esc(slot)+'</b><small>'+esc(meaning)+'</small></li>').join('');
+}
+function resetTrial(sample=null){
+  checked=null;
+  example=sample?.cards?sample:null;
+  deal.hidden=false;
+  output.innerHTML='';
+  guard.className='';
+  deal.textContent='检查问题';
+  const plan=trialPlan();
+  preview(plan);
+  guard.textContent=plan.advice.status==='split'?plan.advice.message:'';
+  $('#sample-hint').textContent=example?'固定示例 · 修改问题或更换牌阵后，将退出示例并重新确认。':'';
+}
+resetTrial();
+promptEl.oninput=()=>{if(example)layoutEl.value='auto';resetTrial()};
+layoutEl.onchange=()=>resetTrial();
+$('#try').onclick=()=>$('#practice').showModal();
+$('#done').onclick=()=>$('#practice').close();
+$('#trialbox').onclick=e=>{
+  const sample=samples[e.target.dataset.sample];
+  if(!sample)return;
+  promptEl.value=sample.q;
+  layoutEl.value=sample.spread||'auto';
+  resetTrial(sample);
+  $('#trialbox').open=false;
+  $('#practice').scrollTop=0;
+};
+function display(r,q){
+  const layout=kb.spreads[r.spread];
+  const intro='<p class="kicker">'+esc(layout.name)+'　/　'+(example?'固定示例':'本次抽牌')+'</p><h3>'+esc(q)+'</h3>'+
+    '<p class="answer">'+esc(r.direction)+'</p>';
+  const detail=r.cards.map((c,i)=>{
+    const title=esc(c.slot)+(c.option?' · '+esc(c.option):'');
+    return '<div class="item"><div class="meta"><span class="index">'+serial(i)+'</span><b>'+title+'</b>　'+esc(layout.positions[i][1])+'</div>'+
+      '<h3>'+esc(c.name)+'<span class="orientation '+(c.side==='reversed'?'reverse':'')+'">'+orientation(c)+'</span></h3>'+
+      '<p>'+esc(c.interpretation||c.text)+'</p>'+link(c.ref,names[c.ref.source])+'</div>';
+  }).join('');
+  const links=r.links.map(l=>'<p><b>'+esc(r.cards[l.from].name)+' × '+esc(r.cards[l.to].name)+'</b>　'+esc(l.note||l.text)+'</p>').join('');
+  const ending='<div class="ending"><h3>综合解读</h3><p>'+esc(r.summary)+'</p></div>'+
+    (r.lens?'<p class="fine">'+esc(r.lens)+'</p>':'')+
+    (r.context?'<div class="reality"><b>现实核对</b><p>'+esc(r.context)+'</p></div>':'');
+  output.innerHTML='<section>'+intro+detail+ending+'</section>'+
+    (links?'<details><summary>查看组合依据 · '+r.links.length+' 组</summary>'+links+'</details>':'')+
+    '<p class="fine">牌位、组合与建议由本项目整理。点击每张牌下方的来源可联网核对原文。</p><button id="again">开始新问题</button>';
+  $('#again').onclick=()=>{
+    promptEl.value='';layoutEl.value='auto';resetTrial();
+    promptEl.focus({preventScroll:true});$('#practice').scrollTop=0;
+  };
+  output.scrollIntoView({block:'start'});
+}
+deal.onclick=()=>{
+  const {q,advice,spread}=trialPlan();
+  if(advice.status!=='ready'){
+    guard.textContent=advice.message;guard.className='';checked=null;return;
+  }
+  if(!checked||checked.q!==q||checked.spread!==spread){
+    preview({advice,spread});
+    guard.className='ok';
+    guard.textContent=example?'按原牌位解读，依次为'+example.cards.map(code=>kb.cards[code.slice(0,3)].name+(code.endsWith('-')?'逆位':'正位')).join('、')+'。':
+      '请确认问题和上面的 '+kb.spreads[spread].positions.length+' 个牌位。';
+    checked={q,spread};
+    deal.textContent=example?'查看固定示例':'确认抽牌';
+    deal.scrollIntoView({block:'nearest'});
+    return;
+  }
+  const fixed=()=>example.cards.map(code=>({id:code.slice(0,3),side:code.endsWith('-')?'reversed':'upright'}));
+  const r=engine.read(q,spread,example?fixed:engine.randomDeal);
+  if(r.status!=='read'){guard.textContent=r.message;guard.className='';return}
+  checked=null;deal.hidden=true;
+  guard.textContent=example?'固定示例 · 本次未随机抽牌':'本次共抽取 '+r.cards.length+' 张牌';
+  display(r,q);
+};
+</script></html>

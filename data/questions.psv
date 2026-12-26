@@ -1,0 +1,101 @@
+spread|draw|intent|question
+path|C06 S02 M09|mind|分手后他偶尔点赞，他还喜欢我吗？
+pair|M18 S07|fact|伴侣真的出轨了吗？
+pair|S03 C03|fact|我们之间有第三者吗？
+time|C04 C08 M13|outcome|这段关系接下来会有什么走向？
+one|C02-|decision|我该不该主动提出和好？
+path|C12 C07 M11|mind|暧昧对象对我有好感吗？
+choice|M06 C11 S04|choice|我应该现在表白还是先等等？
+path|M08 S05 C14|explore|吵架后如何重新展开对话？
+deep|C05 C13 C06- M20 W01|decision|分手后我一直在想过去，我该和前任复合吗？
+time|S04 W08 W06|timing|他什么时候会再联系我？
+pair|M02 S11|fact|她有什么事情隐瞒我吗？
+path|C09 P04 C02|decision|我要不要和伴侣一起住？
+pair|C01 C11-|explore|第一次约会怎样更自在？
+path|M15 S08 M12|explore|为什么我总是很难拒绝别人的要求？
+one|M17|outcome|今年我的感情运势如何？
+deep|M05 P10 W05 M11- P03|decision|我该接受父母介绍的相亲安排吗？
+time|C03- C04- C08-|outcome|异地恋未来能不能继续？
+pair|M19- M10-|timing|婚礼筹备何时才会有进展？
+path|S02- C07- C12-|mind|他心里怎么看我们现在的关系？
+pair|C10- W04-|explore|对共同生活的期待不同，怎么谈才好？
+path|C06 S02 M09|explore|老同事邀请我回原团队，回复前要考虑什么？
+choice|P07 W03 P12|choice|留在现在的公司，还是接受新公司的邀请？
+deep|M01 P08 W10 S01 W02|decision|我该不该主动争取晋升？
+path|W06 P03- P08|outcome|这一轮面试能通过吗？
+time|P11 P02 W08-|timing|我多久能收到录用通知？
+one|S14|mind|领导对我最近的工作满意吗？
+pair|P03 P08|explore|合作项目反复返工，怎么找原因？
+path|W07 W05 C14|explore|如何在团队里表达不同意见？
+path|W09 W10- S04|explore|最近加班特别多，我要怎么调整节奏？
+choice|M04 W12 P12|choice|去创业公司还是留在大企业更适合我？
+path|S06 P05 W11|decision|我现在适不适合转行？
+pair|S13 W13|explore|面试时怎样介绍自己的优势？
+deep|M07 P14 M04- S11- W14|outcome|我能不能带好第一次交给我的项目？
+path|W14- S14- M14|explore|与合伙人沟通时应该注意哪些问题？
+time|M16 M10 W04|outcome|部门调整后我的岗位会稳定下来吗？
+pair|W03- S12-|fact|同事是否故意泄密？
+choice|M21 P09 W01|choice|接自由职业订单和继续上班，如何取舍？
+path|M09- P12- S06-|decision|我要不要向导师申请换组？
+pair|P06 M11|explore|如何跟老板讨论加薪？
+one|W08|timing|什么时候适合再跟进一次申请？
+path|P01 P02- P07|decision|现在要不要增加创业预算？
+pair|P04- P06-|fact|合作方会不会在账目上骗我？
+time|P05- P01- P09|outcome|我的收入情况会有改善吗？
+choice|P10- P04 P02|choice|先攒应急金还是先换车？
+deep|P14- P13 P07- P11- S01-|decision|这份投资计划值得我继续研究吗？
+path|S09 M18- P06|explore|我总担心钱不够，如何整理思路？
+pair|M10 P01|outcome|下个月的财运怎么样？
+path|W02- P09- P13-|explore|我怎样才能平衡工作和家庭开销？
+one|P05|outcome|这次副业会赚钱吗？
+pair|M11 S14-|outcome|这场官司我的胜算如何？
+path|P03 M05- S13-|decision|签合同之前我该注意什么？
+deep|P10 M03 P06- P14 P02|explore|家人怎么共同承担照护费用比较好？
+time|P11 P08 P07|outcome|考研复习这样安排能考上吗？
+one|S09-|explore|考试前如何面对反复出现的担心？
+choice|M02 P08 M05|choice|学绘画选网络课程还是线下班？
+path|S11 S08- P11|explore|我刚开始学习编程，怎么拆解难点？
+pair|M01- P08-|explore|写作遇到瓶颈，怎么重新动笔？
+path|M00 M12- W11|decision|我要不要报名参加公开演讲？
+time|S10- M17- W03|outcome|这次申请留学能成功吗？
+deep|M20- M19 W09- P07 S04-|explore|我应当怎样复盘考试失利的经历？
+pair|W13- C13|explore|如何听懂别人对我作品的反馈？
+choice|M07- W12- P12|choice|这学期选短期实习还是做长期课题？
+path|C07 S01- M01|explore|几个创作方向都很吸引我，怎么定下来？
+one|M21-|timing|我的毕业作品还要多久才能完成？
+path|C03 S03- C11|explore|怎样修复我和朋友之间的误解？
+pair|C05- M09|mind|朋友不再约我，她讨厌我吗？
+path|W05- S05- S13|decision|我该不该当面和室友谈噪音问题？
+pair|C06 C10|explore|如何找回老朋友之间的亲近感？
+deep|M03- C10 M15- M02- P13|explore|照顾父母时怎样留出自己的空间？
+time|S06- M06- W04|outcome|这次搬家对家庭关系会有什么影响？
+choice|P13 W04 P09|choice|照顾孩子时，住在父母附近还是住在学校附近？
+one|M04-|mind|爸爸为什么不愿意听我的计划？
+path|M14- C14- W07|explore|和家人谈边界时如何避免争吵？
+pair|P03- S07-|fact|朋友在背后造谣吗？
+path|C01- W01- C09|explore|我怎么重新找到生活中的兴趣？
+deep|M18 M08 S09 S02- C13-|explore|我常常把担心当事实，怎样区分它们？
+path|M19 M17- P08|explore|如何把灵感变成可以交付的作品？
+one|M12|explore|我想换个视角看最近的停顿，有什么启发？
+pair|M13 M16|health|抽到这些牌预示死亡吗？
+one|M03|health|我是不是怀孕了？
+pair|S09 S10|health|最近睡得很差，我是得病了吗？
+path|M02 S08 C14|health|去做检查前怎么整理我担心的症状？
+path|M00- W02 M06|decision|我该为了新的机会搬去陌生城市吗？
+choice|M14 W08 S04|choice|周末是去旅行还是在家休息？
+time|M13- M16- M20|outcome|经历一次突然的变化后，生活的走向如何？
+pair|M07 M08|explore|面对竞争，我如何把握主动的分寸？
+path|S12 W07- M08-|explore|我怎样在坚持立场的同时减少冲动？
+deep|W06- W13 S03 W11- W14|explore|公开分享作品前我怎样面对批评？
+time|M21 C08 M00|explore|结束一个长期计划后，下一阶段该关注什么？
+pair|P05 P06|explore|如何开口寻求实际帮助？
+one|W10|explore|最近任务太满，最需要先关注什么？
+pair|C09- P09|explore|我怎样平衡独立和分享？
+path|S10 C05 M17|explore|经历失落后，我可以从哪里开始恢复？
+choice|W03 C12 P11|choice|我想学新技能，应该先找人交流，还是自己试做？
+path|M11- S14 S11|fact|这次比赛有人作弊吗？
+one|M06|mind|对方在乎我吗？？？
+pair|C02- M14|explore|如果我们最近都很忙，怎样保持联系？
+path|W04 P04- S06|explore|我在想“要辞职吗”，怎么评估这个念头？
+pair|S04 C04|explore|工作让我很累。如何安排一次真正有帮助的休息？
+deep|M21 P03 P02 P07 W06|explore|项目交付在即，如何安排最后一轮检查？
