@@ -145,6 +145,10 @@ assert.match(fixedStudy.summary,/杯子.*星币三/);
 assert.match(fixedEnd.summary,/高位.*剑.*狮口/);
 assert.match(fixedEnd.direction,/偏缓/);
 assert.doesNotMatch(run('C01 P03 M14','time',study).summary,/倒过来/);
+for(const draw of ['C10- P03 M14','C09- P03 M14','C01- P03- M14','C01- P03 M14-','C01- C02 M14','C01- P03 C14'])
+  assert.doesNotMatch(run(draw,'time',study).summary,/倒过来的杯子|末尾的水已经能在两杯之间流动/);
+for(const draw of ['S13- M05- M08','S14- M05 M08','S14- M05- M08-','S14- M05- C14'])
+  assert.doesNotMatch(run(draw,'time',end).summary,/前两张坐在高位的人都倒了过来/);
 assert.doesNotMatch(run('S14 M05- M08','time',end).summary,/前两张.*倒|国王的剑/);
 assert.doesNotMatch(run('S14- M05- M08-','time',end).direction,/先有一段磨合/);
 assert.doesNotMatch(run('M08 M05- S14-','time',end).direction,/力量在未来/);
@@ -154,6 +158,135 @@ const repeat=run('M08 S05 C14','path','吵架后如何重新展开对话？');
 assert.match(repeat.cards[2].interpretation,/现状位力量/);
 assert.equal(repeat.cards.filter(c=>c.interpretation.includes(kb.contexts['协调'].relation)).length,1);
 assert.doesNotMatch(run('S14- M05- M08','time','我和同事的关系将怎样变化？').cards[1].interpretation,/恋人/);
+// Extra preflights combine missing punctuation, compact noun phrases and
+// speech reported as background. No rejected request may consume a draw.
+const bundledQuestions=[
+  "他对我的想法，我们还有机会吗",
+  "我想知道这段关系的发展和他对我的想法",
+  "他喜欢我吗什么时候找我",
+  "他怎么看我 以后会在一起吗",
+  "我想知道工作怎么样 还有什么时候脱单",
+  "他会来找我吗 为什么不理我",
+  "他会不会跟我复合以及我该怎么做",
+  "他对我是什么感觉会主动联系吗",
+  "他现在对我的看法和我们未来走向",
+  "他对我的感情 什么时候会来找我",
+  "我的情感、事业和财运怎么样",
+  "我和他能不能复合 大概什么时候",
+  "他还爱我吗，如果爱还会回来吗",
+  "我该读研还是工作，什么时候会录取？",
+  "我想知道他的想法以及我们还有没有可能",
+  "我会拿到offer吗薪资怎么样",
+  "我和前任有机会吗多久会复合",
+  "她对我有好感吗 我需要主动追吗",
+  "近期爱情事业学业怎么样",
+  "爱情、事业运如何",
+  "他爱我吗，他的想法是什么",
+  "他对我的感觉和他接下来的行动",
+  "他还会回来找我嘛我该怎么办",
+  "我该怎么做他才会回来，他还想我吗",
+  "我想问工作和情感近况",
+  "想看近期财运跟事业运",
+  "我和前任未来走向 还有新桃花吗",
+  "他什么时候找我，我要不要主动",
+  "他对我的想法和未来会不会有发展",
+  "他爱我吗还会回来吗",
+  "我能不能和他复合，他现在什么想法",
+  "他是否爱我 什么时候结婚",
+  "想知道他到底在不在乎我，会不会回头",
+  "他还喜欢我吗？如果喜欢我为什么不联系我？"
+];
+for(const q of bundledQuestions) {
+  assert.deepEqual(reader.read(q,'auto',()=>assert.fail('预检漏拦 '+q)),{status:'split',message:reader.warning},q);
+}
+for(const q of [
+  "我最近的情感状况",
+  "最近的情感状态怎么样",
+  "我想看看自己的桃花运如何",
+  "我们还有复合的可能吗",
+  "他想不想和我复合",
+  "我和前任分开半年了，还可以复合吗",
+  "他会回来找我复合吗",
+  "如果他联系我，我该怎么回",
+  "他最近不回消息，我该怎么理解",
+  "我和他未来三个月感情如何",
+  "我们还有没有可能在一起",
+  "我会遇到正缘吗",
+  "什么时候能脱单",
+  "我和他适合在一起吗",
+  "想请问TA怎么看我",
+  "他对我是否有感觉",
+  "他还想着我吗",
+  "我想知道他为什么不回我消息",
+  "怎样知道他是不是喜欢我",
+  "我该如何判断自己是否适合转行",
+  "换工作会影响我的感情吗",
+  "我想看看工作和家庭怎么平衡",
+  "我该去北京还是上海，两边的日常有什么区别？",
+  "考研和考公，哪一个更适合我",
+  "读研还是工作，哪个更适合我？",
+  "考虑到他的想法，我该怎么和他聊",
+  "最近分手后情绪很低落，怎么调整",
+  "他以前说喜欢我，我们还会复合吗",
+  "他说喜欢我，我该信吗",
+  "看一下我最近的情感状态和未来的走向",
+  "上次他来找我后，我们还有机会吗",
+  "我和他以后能不能走到一起",
+  "我没想好是辞职还是再等一等，这两条路各有什么利弊",
+  "我跟他最近的感情状态怎么样",
+  "如何判断对方有没有好感",
+  "我想知道这份工作适不适合我",
+  "我为什么总是先想他会不会离开我",
+  "他是不是还是喜欢我",
+  "他还喜欢我吗",
+  "我们关系未来的走向是什么",
+  "未来三个月的求职运势怎么样",
+  "我这场面试有机会过吗",
+  "我想知道最近的情感状况",
+  "我还会有新感情吗",
+  "你怎么看我和TA的关系？",
+  "他对我什么感觉",
+  "我想知道我们关系的现状和走向",
+  "她对我到底是什么态度",
+  "他会不会主动找我和好",
+  "上海vs北京，哪一个适合我",
+  "他对我是不是有好感"
+])assert.equal(reader.preflight(q).status,'ready',q);
+for(const [spread,q] of [
+  ['time','我最近的情感状况'],['time','我想看看自己的桃花运如何'],['time','我和她最近的感情状态怎么样'],
+  ['time','我和前任分开半年了，还可以复合吗'],['relation','TA对我到底是什么想法？'],
+  ['time','我会拿到这份offer吗'],['time','我能考上吗'],['timing','什么时候能收到面试结果？'],
+  ['compare','我该去北京还是上海，两边的日常有什么区别？'],['choice','读研和工作，哪个更适合我？']
+])assert.equal(reader.recommend(q).spread,spread,q);
+for(const q of ['我的身体怎么样？','我最近的健康状况','我这次体检会有问题吗？']){
+  const r=run('M13 M16','pair',q);
+  assert.equal(r.intent,'health');
+  assert.match(r.direction,/医学判断/);
+}
+const mood='我最近的情感状况', moodDraw='S03 S07- C14-';
+const recent=run(moodDraw,'auto',mood);
+assert.match(recent.direction,/身不由己|回应.*距离/);
+assert.match(recent.summary,/失望|受伤/);
+assert.doesNotMatch(recent.direction,/复合|心动|有人追|分手/);
+assert.notEqual(recent.direction,run('S03 S07 C14-','auto',mood).direction);
+assert.notEqual(recent.direction,run('S03 S07- C14','auto',mood).direction);
+assert.notEqual(recent.summary,run('S03- S07- C14-','auto',mood).summary);
+assert.notEqual(recent.summary,run('S03 C14- S07-','auto',mood).summary);
+const byTopic=['我最近的情感状况','我们还能复合吗','他还会联系我吗','我和他现在的感情状态如何','我会拿到这份offer吗','我能考上吗']
+  .map(q=>run('C04 W08 P12','auto',q));
+assert.equal(new Set(byTopic.map(r=>r.direction)).size,byTopic.length);
+assert.equal(new Set(byTopic.map(r=>r.context)).size,byTopic.length);
+assert.match(byTopic[1].direction,/复合|重建/);
+assert.match(byTopic[2].direction,/联系/);
+assert.match(byTopic[4].context,/面试|录用|岗位/);
+assert.match(byTopic[5].context,/限时|练习|考试/);
+for (const [i,id] of Object.keys(kb.cards).entries()){
+  const ids=Object.keys(kb.cards);
+  const pair=['','-'].map(s=>run(ids[(i+1)%ids.length]+' '+id+s+' '+ids[(i+2)%ids.length],'time',mood));
+  assert.notEqual(pair[0].direction,pair[1].direction,id);
+  assert.notEqual(pair[0].cards[1].interpretation,pair[1].cards[1].interpretation,id);
+  for(const r of pair)assert.doesNotMatch(JSON.stringify(r),/undefined|null|注定|肯定会|一定会|无法回答|百分之百/);
+}
 const cases=['# 从问题选阵，从原牌位解读','','以下两个例子保留了提问中的关键信息、牌序和方向，省略人名。正文由本地引擎输出。新抽建议只说明再问时适合哪种布局。',''];
 for(const [q,r] of [[study,fixedStudy],[end,fixedEnd]]){
   const chosen=kb.spreads[reader.recommend(q).spread];
@@ -164,6 +297,6 @@ for(const [q,r] of [[study,fixedStudy],[end,fixedEnd]]){
   cases.push('**现实核对**　'+r.context,'');
 }
 fs.writeFileSync(path.join(root,'docs','cases.md'),cases.join('\n'));
-report.splice(2,0,'已通过 100 道单题和 '+multi.length+' 道多题。覆盖 78 张牌的全部正逆位、6 种牌阵、4 种组合关系。另测 '+kb.links.length+' 条专属组合说明的顺序互换和方向失配，'+automated.size+' 种牌阵的自动推荐、'+automated.size*30+' 次随机抽牌的数量和去重、3 道含选择或时间的多题拦截，以及[两组保留原牌位的试读](cases.md)。','');
+report.splice(2,0,'已通过 100 道单题和 '+multi.length+' 道多题，另测 '+bundledQuestions.length+' 道口语化多题及 78 张牌正逆位在近期情感问题中的差异。覆盖 78 张牌的全部正逆位、6 种牌阵、4 种组合关系。另测 '+kb.links.length+' 条专属组合说明的顺序互换和方向失配，'+automated.size+' 种牌阵的自动推荐、'+automated.size*30+' 次随机抽牌的数量和去重、3 道含选择或时间的多题拦截，以及[两组保留原牌位的试读](cases.md)。','');
 fs.writeFileSync(path.join(root,'docs','test-report.md'),report.join('\n')+'\n');
 console.log('PASS: 100 unique readings, '+multi.length+' split before draw, '+marks.size+' card orientations, '+sections.size+' fixed spreads, '+automated.size+' recommended spreads, '+pairs.size+' relations + counterfactual and random-deal checks');

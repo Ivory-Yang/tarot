@@ -1,14 +1,24 @@
-# tarot
-
-# 星图牌桌与 RWS 塔罗知识库 · 0.4
+# 星图塔罗 · 0.5
 
 [在网页里抽牌](index.html)　·　[观看 3D 演示](assets/preview.mp4)　·　[打开 Blender 场景](blender/Celestial.blend)　·　[使用 GLB 牌组](blender/Deck.glb)
 
-在「试读牌阵」中确认问题，洗牌后选择切口，再从扇面中抽取牌阵需要的张数。最后可逐张翻开，查看解读并导出牌序。Mac 上双击 blender 文件夹里的「回放抽牌.command」即可选择牌序，在 Blender 中重现本次抽牌。[编辑、回放与构建说明](docs/blender.md)
+## 开始一次解读
 
-请保留 index.html 与 assets、blender 文件夹的相对位置。牌桌使用原创插画，知识库的画面观察按 RWS 参考图版描述。
+保留项目的目录结构，用浏览器打开 [index.html](index.html) 就可以离线抽牌。无需启动服务或在电脑上安装 Blender。
 
-打开 [离线图鉴](index.html) 按牌名、编号或主题检索。选择正位或逆位，可分开查看图像观察、两种有来源的读法、编辑问题和推断边界。正文内置，核查外部原文时需要联网。
+1. 输入一个问题，或者选「今日一抽」。选择牌阵前会检查是否包含多个独立问题。系统会建议一种牌阵，列出每张牌的职责。可在九种牌阵间切换或修改提问。
+2. 点「开始洗牌」，用滑块预览切口，再点「确认切牌」。选中上方 1 到 77 张牌，整叠移到底部。
+3. 切牌后，78 张牌按屏幕尺寸排成弧形，全部在一屏内展示。直接点选任意牌，也可以用方向键、Home 和 End 定位，回车或空格抽取。抽过的位置会空出来。点牌背逐张翻开，或点「全部翻开」。
+4. 选「查看解读」。上方先回答问题，点任意牌可跳到对应牌位。向下阅读整组分析，再展开牌与牌的关系或查阅图鉴。
+5. 选「保存解读」后，可在同一浏览器的「我的解读」回看或删除。记录包含问题、解读和牌序，仅写入本机浏览器存储。换浏览器、移动本地网页、清除网站数据或退出无痕会话后，记录可能无法读取。也可以单独下载文字或导出不含问题的牌序。
+
+「快速抽牌」使用同一套选阵和解读规则，在第 39 张之后切牌，从新牌顶按牌位顺序抽取并直接显示解读。两种玩法都只在确认后生成一次完整的随机牌序。牌桌使用原创插画，画面观察按 RWS 参考图版描述。中文解读在浏览器中由本地知识库和规则生成，无需发送问题给在线服务。
+
+Mac 上双击 blender 文件夹里的「回放抽牌.command」即可选择导出的 JSON，在 Blender 中重现抽牌过程。[编辑、回放与构建说明](docs/blender.md)
+
+## 牌面与出处
+
+打开 [离线图鉴](library.html) 按牌名、编号或主题检索。选择正位或逆位，可分开查看图像观察、两种有来源的读法、编辑问题和推断边界。正文内置，核查外部原文时需要联网。
 
 - [七本书的研究记录](docs/research.md)说明核读范围和分歧。已覆盖全套牌，七本原著尚未全部通读。
 - [情境示例与验收规则](docs/examples.md)使用相同的牌回答不同问题，演示什么时候该停止推断。
@@ -21,7 +31,7 @@
 在 **载入固定示例** 中选择「读研方向」或「关系变化」，可对照[两组完整解读](docs/cases.md)。示例保留原来的过去、现在、未来，不会重新发牌。另两个例子用同三张牌回答不同问题。
 
 - [牌阵、单题规则和组合说明](docs/reading.md)收录处理顺序、边界及依据。
-- [100 道单题和 32 道多题实测](docs/test-report.md)记录实际解读和抽牌前提示。
+- [100 道单题和多题拦截实测](docs/test-report.md)记录实际解读和抽牌前提示。
 - [图像及作者对照表](data/studies.psv)将每张牌的两处画面细节分别连接到编辑象征解释，并比较正位和逆位读法。
 - [组合说明](data/links.psv)有 55 条指定方向的牌对，独立于原有的 45 组主题辨析。九种牌阵的位置和连接见 [spreads.json](data/spreads.json)。
 
@@ -53,7 +63,11 @@ python3 -B tools/test_kb.py
 node tools/test_reader.js
 ```
 
-测试会重新生成 docs/test-report.md 和 docs/cases.md。单题使用 data/questions.psv 中预先写好的牌序和预期意图，多题使用 data/multi.txt。选阵可先调用 recommend(question)。试读调用 tools/reader.js 中的 read(question, spread, randomDeal)，spread 可传 auto 或指定的牌阵编号，检查通过后才执行抽牌回调。示例和测试用固定牌序代替随机回调。
+构建会从 blender/Deck.glb 读取模型和洗牌动作，和页面脚本一起内嵌到首页。对主页的调整请修改 tools/flow.html、tools/flow.css、tools/flow.js 和 tools/ritual.js。首页和图鉴试读共用 tools/fan.js 和 tools/fan.css 处理整副牌的布局与键盘选牌。图鉴模板为 tools/reference.html。
+
+浏览器操作检查另需 Playwright 和本机 Chrome。运行 `node tools/test_flow.cjs` 测试首页，运行 `node tools/test_table.cjs` 测试图鉴试读。检查流程包含手机和桌面尺寸、选阵、锁定牌序、切牌、78 张牌同屏显示与逐张点击区域、正逆位、历史记录、导出和解读一致性。测试输出写入临时目录。
+
+解读测试会重新生成 docs/test-report.md 和 docs/cases.md。单题使用 data/questions.psv 中预先写好的牌序和预期意图，多题使用 data/multi.txt。选阵可先调用 recommend(question)。试读调用 tools/reader.js 中的 read(question, spread, randomDeal)，spread 可传 auto 或指定的牌阵编号，检查通过后才执行抽牌回调。示例和测试用固定牌序代替随机回调。
 
 ## 底层证据查询接口
 
@@ -65,7 +79,7 @@ python3 -B tools/test_kb.py
 python3 -B tools/evidence.py
 ```
 
-编辑 [单牌表](data/entries.psv)、[辨析表](data/contrasts.psv)、[来源表](data/sources.json) 后重新构建。单牌表用竖线分列，韦特栏的斜线表示备选分支。index.html 与 data/tarot.json 由构建工具生成。
+编辑 [单牌表](data/entries.psv)、[辨析表](data/contrasts.psv)、[来源表](data/sources.json) 后重新构建。单牌表用竖线分列，韦特栏的斜线表示备选分支。index.html、library.html 与 data/tarot.json 由构建工具生成。
 
 ```python
 from tools.evidence import evidence, render

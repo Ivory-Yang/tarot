@@ -42,7 +42,7 @@ def compile_data():
     nuances = {r['id']:r for r in rows('nuances')}
     contexts = {r['axis']:r for r in rows('contexts')}
     spreads = json.loads((DATA/'spreads.json').read_text('utf8'))
-    result = dict(version='0.4.0', contexts=contexts, spreads=spreads, deck='Rider–Waite–Smith', sources=sources,
+    result = dict(version='0.5.0', contexts=contexts, spreads=spreads, deck='Rider–Waite–Smith', sources=sources,
                   cards={}, links=list(rows('links')), contrasts=list(rows('contrasts')))
     def pdf(src, page):
         return dict(source=src, page=page, url=sources[src]['url']+'#page='+str(page))
@@ -85,15 +85,27 @@ def compile_data():
     return result
 
 
+def page(output, source, inserts, data, rig=None):
+    template = (ROOT/'tools'/source).read_text('utf8')
+    inserts.update({'__FAN_CSS__':'fan.css','__FAN_JS__':'fan.js'})
+    for tag, file in inserts.items():
+        template = template.replace(tag, (ROOT/'tools'/file).read_text('utf8'))
+    if rig is not None:
+        template = template.replace('__RIG__', json.dumps(rig, separators=(',', ':')))
+    (ROOT/output).write_text(template.replace('__DATA__', data.replace('<', r'\u003c')), encoding='utf8')
+
+
 if __name__=='__main__':
+    from bake_rig import bake_rig
     data=compile_data()
     raw=json.dumps(data, ensure_ascii=False, indent=2)+'\n'
-    (DATA/'tarot.json').write_text(raw, encoding='utf8')
-    template=(ROOT/'tools'/'reference.html').read_text('utf8')
-    for tag, file in [('__ENGINE__','reader.js'), ('__TABLE_JS__','table.js'), ('__TABLE_CSS__','table.css')]:
-        template=template.replace(tag,(ROOT/'tools'/file).read_text('utf8'))
     for card in ['back', *data['cards']]:
         if not (ROOT/'assets'/'deck'/(card+'.png')).is_file():
             raise FileNotFoundError('Missing deck texture: '+card)
-    (ROOT/'index.html').write_text(template.replace('__DATA__',raw.replace('<',r'\u003c')), encoding='utf8')
+    rig = bake_rig()
+    (DATA/'tarot.json').write_text(raw, encoding='utf8')
+    page('index.html', 'flow.html', {'__ENGINE__':'reader.js', '__RITUAL__':'ritual.js',
+         '__FLOW_JS__':'flow.js', '__FLOW_CSS__':'flow.css'}, raw, rig)
+    page('library.html', 'reference.html', {'__ENGINE__':'reader.js',
+         '__TABLE_JS__':'table.js', '__TABLE_CSS__':'table.css'}, raw)
     print(len(data['cards']), 'cards /', len(data['contrasts']), 'contrasts')

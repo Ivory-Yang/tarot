@@ -7,10 +7,42 @@ const os=require('node:os');
 const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const kb=require('../data/tarot.json');
-const url=pathToFileURL(path.resolve(__dirname,'../index.html')).href;
-const dst=fs.mkdtempSync(path.join(os.tmpdir(),'tarot-e2e-'));
-console.log('Artifacts',dst);
-async function exercise(browser,width,reduce){
+const url=pathToFileURL(path.resolve(__dirname,'../library.html')).href;
+// Both entry points must expose the whole cut deck in a single viewport.
+// Test hit targets before Playwright can scroll a button into view for a click.
+async function assertDeckVisible(page, removed=[], original=null){
+  assert.equal(await page.locator('#table-next, #table-prev').count(),0);
+  const cards=await page.locator('#table-fan').evaluate(async fan=>{
+    await document.fonts.ready;
+    // Allow ResizeObserver to lay out the full fan after a viewport change.
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    const animations=document.querySelector('#table').getAnimations({subtree:true});
+    await Promise.allSettled(animations.filter(a=>Number.isFinite(a.effect.getComputedTiming().endTime)).map(a=>a.finished));
+    const origin=fan.getBoundingClientRect();
+    return Array.from(fan.querySelectorAll('button[data-pick]'),button=>{
+      const box=button.getBoundingClientRect();
+      const face=button.firstElementChild.getBoundingClientRect();
+      const x=box.left+box.width/2, y=box.top+box.height/2;
+      const target=document.elementFromPoint(x,y)?.closest('button[data-pick]');
+      return {i:Number(button.dataset.pick), x:x-origin.left, y:y-origin.top,
+        visible:face.width>0 && face.height>0 && face.left>=0 && face.right<=innerWidth &&
+          face.top>=0 && face.bottom<=innerHeight && x>=0 && x<innerWidth && y>=0 && y<innerHeight,
+        hit:target?.dataset.pick};
+    });
+  });
+  assert.deepEqual(cards.map(card=>card.i),Array.from({length:78},(_,i)=>i).filter(i=>!removed.includes(i)));
+  for(const card of cards){
+    assert(card.visible,'card '+(card.i+1)+' outside viewport');
+    assert.equal(card.hit,String(card.i),'wrong hit target at card '+(card.i+1));
+    if(original){
+      const before=original[card.i];
+      assert(Math.abs(card.x-before.x)<1 && Math.abs(card.y-before.y)<1,'card '+(card.i+1)+' moved after a pick');
+    }
+  }
+  return cards;
+}
+module.exports={assertDeckVisible};
+async function exercise(browser,width,reduce,dst){
   const page=await browser.newPage({viewport:{width,height:width<500?844:920},
     reducedMotion:reduce?'reduce':'no-preference',acceptDownloads:true});
   const errors=[];
@@ -71,14 +103,14 @@ async function exercise(browser,width,reduce){
     await capture('cut');
     await click('#table-cut');
     await phase('pick');
+    const original=await assertDeckVisible(page);
     await capture('pick');
-    await click('[data-pick="2"]');
-    assert.equal(await page.locator('[data-pick="2"]').count(),0);
-    await click('#table-next');
-    const second=await page.locator('#table-fan button').nth(1).getAttribute('data-pick');
-    await click('[data-pick="'+second+'"]');
+    await click('[data-pick="0"]');
+    await click('[data-pick="38"]');
+    await assertDeckVisible(page,[0,38],original);
     await page.locator('#table-fan button').first().press('End');
-    await page.locator('[data-pick="77"]').press('Enter');
+    assert.equal(await page.locator('#table-fan :focus').getAttribute('data-pick'),'77');
+    await page.keyboard.press('Enter');
     await phase('flip');
     await page.locator('.turn-card').first().click();
     await click('#table-flip');
@@ -90,7 +122,7 @@ async function exercise(browser,width,reduce){
     const draw=await record('three');
     assert.equal(draw.cut,27);
     assert.deepEqual(draw.slots,['过去','现在','未来']);
-    assert.deepEqual(draw.picks,[2,Number(second),77]);
+    assert.deepEqual(draw.picks,[0,38,77]);
     assert.deepEqual(faces,draw.picks.map(i=>{const c=draw.deck[(draw.cut+i)%78]; return ['assets/deck/'+c.id+'.png',c.side==='reversed']}));
     await click('#again');
     await page.emulateMedia({reducedMotion:'reduce'});
@@ -99,7 +131,9 @@ async function exercise(browser,width,reduce){
     await page.locator('#cut-depth').fill('77');
     await click('#table-cut');
     await phase('pick');
-    for(const i of [4,1,5,2,3])await click('[data-pick="'+i+'"]');
+    await assertDeckVisible(page);
+    const picks=[77,1,56,23,44];
+    for(const i of picks)await click('[data-pick="'+i+'"]');
     await phase('flip');
     await click('#table-flip');
     await phase('read');
@@ -107,7 +141,7 @@ async function exercise(browser,width,reduce){
     await click('#table-read');
     const five=await record('five');
     assert.equal(five.cut,77);
-    assert.deepEqual(five.picks,[4,1,5,2,3]);
+    assert.deepEqual(five.picks,picks);
     await click('#again');
     await go('one','今天最值得注意什么？');
     await phase('cut');
@@ -131,11 +165,13 @@ async function exercise(browser,width,reduce){
     throw e;
   }finally{await page.close()}
 }
-(async()=>{
+if(require.main===module)(async()=>{
+  const dst=fs.mkdtempSync(path.join(os.tmpdir(),'tarot-e2e-'));
+  console.log('Artifacts',dst);
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try{
-    await exercise(browser,390,true);
-    await exercise(browser,1280,false);
-    console.log('PASS: shuffle, cut, select, flip, JSON export, reading, reset, multi-question guard and fixed examples');
+    await exercise(browser,390,true,dst);
+    await exercise(browser,1280,false,dst);
+    console.log('PASS: shuffle, cut, single-screen deck, select, flip, JSON export, reading, reset, multi-question guard and fixed examples');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

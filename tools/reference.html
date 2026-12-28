@@ -65,6 +65,7 @@ textarea{display:block;resize:vertical;color:inherit;font:inherit;border:1px sol
 @media(max-width:760px){header>div{flex-wrap:wrap;gap:6px}header button{padding:7px 8px;font-size:13px}header h1{font-size:16px}header small{letter-spacing:.02em}#practice h2{font-size:22px}}
 @media(max-width:380px){header>div>div{width:100%}#try{margin-left:0}}
 __TABLE_CSS__
+__FAN_CSS__
 header .actions{display:flex;gap:10px;align-items:center;margin-left:auto}
 #try{color:#153730;background:#f6dda3;border-color:#edd292;font-weight:600}
 #try:hover{background:#fff2cf}
@@ -87,7 +88,7 @@ header .actions{display:flex;gap:10px;align-items:center;margin-left:auto}
  .mini-card{width:71px}
 }
 </style>
-<header><div><div><small>RIDER · WAITE · SMITH</small><h1>塔罗图鉴　牌面与出处</h1></div><div class="actions"><button id="try">试读牌阵</button><button id="watch">▷ 3D 演示</button><button id="open">研究范围</button></div></div></header>
+<header><div><div><small>RIDER · WAITE · SMITH</small><h1>塔罗图鉴　牌面与出处</h1></div><div class="actions"><a href="index.html" style="color:inherit">星图牌桌</a><button id="try">试读牌阵</button><button id="watch">▷ 3D 演示</button><button id="open">研究范围</button></div></div></header>
 <main><aside><input type="search" id="query" aria-label="查牌" placeholder="搜牌名、编号或牌义">
 <select id="group" aria-label="分类"><option value="">全部牌组</option></select>
 <div id="count" class="meta" aria-live="polite"></div><nav aria-label="单牌索引"></nav></aside>
@@ -145,12 +146,7 @@ header .actions{display:flex;gap:10px;align-items:center;margin-left:auto}
   </div>
   <div id="table-chosen" hidden></div>
   <div id="table-picking" hidden>
-    <div id="table-fan" role="group" aria-label="从左至右选牌，方向键移动，回车或空格抽取"></div>
-    <div class="table-pager">
-      <button id="table-prev" aria-label="上一组牌">‹</button>
-      <div id="table-range" aria-live="polite"></div>
-      <button id="table-next" aria-label="下一组牌">›</button>
-    </div>
+    <div id="table-fan" role="group" aria-label="78 张牌，方向键移动，回车或空格抽取"></div>
   </div>
   <button class="table-primary" id="table-flip" hidden>全部翻开</button>
   <button class="table-primary" id="table-read" hidden>查看解读</button>
@@ -159,12 +155,15 @@ header .actions{display:flex;gap:10px;align-items:center;margin-left:auto}
 <script type="application/json"  id="data">__DATA__</script>
 <script>
 __ENGINE__
+__FAN_JS__
 __TABLE_JS__
 const $=s=>document.querySelector(s), kb=JSON.parse($('#data').textContent), cards=Object.values(kb.cards);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link=(r,label)=>'<a href="'+esc(r.url)+'" rel="noopener noreferrer" target="_blank">'+esc(label)+(r.page?' · 第 '+r.page+' 页':'')+' ↗</a>';
 const names={W:'韦特 · 传统占义',B:'邦宁 · 单牌课程',D:'迪恩 · 速查册'};
-let current='C06',side='upright';
+const params=new URLSearchParams(location.search);
+let current=Object.hasOwn(kb.cards,params.get('card'))?params.get('card'):'C06';
+let side=params.get('side')==='reversed'?'reversed':'upright';
 for (let g of new Set(cards.map(c=>c.group))) $('#group').add(new Option(g,g));
 $('#sources').innerHTML=Object.values(kb.sources).map(s=>'<section>'+link(s,s.title)+'<p class="meta">'+esc(s.author)+' · '+esc(s.material)+'</p>'+esc(s.use)+'</section>').join('');
 $('#open').onclick=()=>$('dialog').showModal();

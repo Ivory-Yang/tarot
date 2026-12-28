@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1427">
+<title>星图塔罗 · 提问</title>
+<link rel="icon" href="assets/deck/back.png">
+<style>__FLOW_CSS__
+__FAN_CSS__</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C13.5 9 14 10.5 23 12 14 13.5 13.5 15 12 24 10.5 15 10 13.5 1 12 10 10.5 10.5 9 12 0Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="logo" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17.5"/><circle cx="24" cy="24" r="21" stroke-dasharray=".5 3.62"/>
+    <path d="M11 11 24 18 37 11 30 24 37 37 24 30 11 37 18 24Z"/>
+    <path d="M24 0 28 20 48 24 28 28 24 48 20 28 0 24 20 20Z" fill="currentColor" stroke="none"/>
+    <path d="M24 16 29 24 24 32 19 24Z" fill="#0c1b2c" stroke="none"/>
+  </symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3 2 4v15q5-1.5 10 1.5Q17 17.5 22 19V4q-5-1-10 2v14"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><path d="M3 4v5h5m-5 0a9 9 0 1 1 0 6m9-8v5l3 2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.5 13C-3 5 7 0 12 7 17 0 27 5 20.5 13Z"/></symbol>
+  <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M2 11q10 5 20 0m-10 2v2"/></symbol>
+  <symbol id="fork" viewBox="0 0 24 24"><path d="M12 21v-7q0-4 7-10m-6 0h6v6m-7 4L5 4m6 0H5v6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M5 4q0-1 2-1h10q2 0 2 1v17l-7-5-7 5Z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<div id="sky" aria-hidden="true"></div>
+<div id="flow" data-stage="ask">
+  <header class="mast">
+    <div class="brand"><svg><use href="#logo"/></svg><div>星图塔罗<small>ASTRA TAROT</small></div></div>
+    <nav aria-label="工具">
+      <a href="library.html" target="_blank" rel="noopener"><svg><use href="#book"/></svg>牌面图鉴</a>
+      <button id="history"><svg><use href="#clock"/></svg>我的解读</button>
+      <button id="new-reading" hidden><svg><use href="#cross"/></svg>重新开始</button>
+    </nav>
+  </header>
+  <ol id="progress" aria-label="解牌进度" hidden>
+    <li>提问</li><li>选阵</li><li>洗牌</li><li>切牌</li><li>抽牌</li><li>翻牌</li><li>解读</li>
+  </ol>
+  <main>
+    <section id="ask" class="page">
+      <div class="invitation">
+        <div class="ornament"><span></span><svg><use href="#spark"/></svg><span></span></div>
+        <h1 tabindex="-1">此刻，你想问什么？</h1>
+        <p class="subtitle">一次专注一件事，我们会根据你的问题推荐牌阵。</p>
+        <div class="entry">
+          <textarea id="prompt" aria-label="你的问题" placeholder="写下你想问的事…" rows="4" maxlength="500" aria-describedby="guard" autocomplete="off"></textarea>
+          <div><button id="erase" hidden>清空</button><span id="counter">0 / 500</span></div>
+        </div>
+        <p id="guard" role="alert" hidden></p>
+        <div class="examples">
+          <span>试试</span>
+          <button data-example="我最近的感情状况怎么样？"><svg><use href="#heart"/></svg>近期感情</button>
+          <button data-example="接下来我的职业发展会有哪些变化？"><svg><use href="#case"/></svg>职业发展</button>
+          <button data-example="我该继续读研还是直接工作？"><svg><use href="#fork"/></svg>两难选择</button>
+        </div>
+        <div class="actions">
+          <button class="gold" id="next-spread">选择牌阵<svg><use href="#arrow"/></svg></button>
+          <button class="quiet" id="daily"><svg><use href="#spark"/></svg>今日一抽</button>
+        </div>
+      </div>
+      <div class="celestial" aria-hidden="true">
+        <svg id="dial" viewBox="-320 -315 640 630" fill="none">
+          <g stroke="currentColor" stroke-width=".85">
+            <circle r="257" opacity=".42"/><circle r="266" opacity=".34"/>
+            <circle r="231" opacity=".6" stroke-dasharray="1 6"/><circle r="205" opacity=".35"/>
+            <path id="ticks" opacity=".69"/>
+            <ellipse rx="313" ry="150" transform="rotate(-29)" opacity=".5"/>
+            <ellipse rx="313" ry="150" transform="rotate(29)" opacity=".28"/>
+            <g fill="currentColor" stroke="none"><circle cx="-274" cy="155" r="3"/><circle cx="274" cy="-155" r="3"/>
+              <circle cx="0" cy="266" r="4"/><circle cx="216" cy="155" r="2.5"/><circle cx="-216" cy="-155" r="2.5"/></g>
+          </g>
+          <path d="M-19-263a19 19 0 1 0 38 0 22 22 0 0 1-38 0" fill="currentColor"/>
+          <use href="#spark" x="-5" y="-273" width="10" height="12"/>
+          <use href="#spark" x="-244" y="-202" width="22" height="28"/>
+          <use href="#spark" x="218" y="-174" width="20" height="28"/>
+          <use href="#spark" x="238" y="150" width="33" height="44"/>
+          <use href="#spark" x="-220" y="181" width="27" height="33"/>
+          <use href="#spark" x="125" y="-253" width="13" height="18"/>
+          <use href="#spark" x="-145" y="239" width="12" height="16"/>
+        </svg>
+        <img src="assets/deck/M18.png" class="moon" alt="" draggable="false">
+        <img src="assets/deck/M19.png" class="sun" alt="" draggable="false">
+        <img src="assets/deck/M17.png" class="star" alt="" draggable="false">
+      </div>
+    </section>
+
+    <div id="subject" hidden></div>
+    <section id="spread" class="page centered" hidden>
+      <h1 tabindex="-1">确认你的牌阵</h1>
+      <div class="select-line">
+        <label for="layout">牌阵</label>
+        <select id="layout"></select>
+        <button class="link" id="edit-question">修改问题</button>
+      </div>
+      <p class="subtitle" id="reason"></p>
+      <ol id="slots"></ol>
+      <div class="actions">
+        <button class="gold" id="begin">开始洗牌<svg><use href="#arrow"/></svg></button>
+        <button class="quiet" id="quick" aria-describedby="quick-info">快速抽牌</button>
+      </div>
+      <p class="tiny" id="quick-info">快速抽牌会自动洗牌、从中间切牌，再从牌顶依次抽取并解读。</p>
+    </section>
+
+    <section id="stock" class="page centered" hidden>
+      <h1 tabindex="-1" id="ritual-title">正在洗牌</h1>
+      <p class="subtitle" id="ritual-hint"></p>
+      <div class="surface">
+        <canvas id="ritual" width="760" height="345" aria-label="整副牌的洗牌与切牌动画"></canvas>
+        <img id="still" src="assets/deck/back.png" alt="牌堆" hidden>
+      </div>
+      <button id="skip-shuffle" class="quiet">跳过动画<svg><use href="#arrow"/></svg></button>
+      <div id="cut-controls" hidden>
+        <label for="cut-depth">从上方拿起 <output id="cut-value" for="cut-depth">39</output> 张</label>
+        <div class="range"><span>1</span><input id="cut-depth" type="range" min="1" max="77" value="39"><span>77</span></div>
+        <button id="table-cut" class="gold">确认切牌<svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section id="table" class="page centered" hidden>
+      <h1 tabindex="-1" id="table-title"></h1>
+      <p class="subtitle" id="table-hint" aria-live="polite"></p>
+      <div id="table-picking">
+        <div id="table-fan" role="group" aria-label="78 张牌，方向键移动，回车或空格抽取"></div>
+      </div>
+      <ol id="table-chosen" aria-label="本次牌阵"></ol>
+      <button class="gold" id="table-flip">全部翻开<svg><use href="#spark"/></svg></button>
+      <button class="gold" id="table-read">查看解读<svg><use href="#arrow"/></svg></button>
+    </section>
+
+    <section id="result" class="page centered" hidden>
+      <div id="out"></div>
+      <div class="actions result-tools">
+        <button id="save-reading" class="quiet"><svg><use href="#save"/></svg><span>保存解读</span></button>
+        <button id="export-text" class="quiet"><svg><use href="#download"/></svg>下载文字</button>
+        <button id="export-deck" class="quiet"><svg><use href="#download"/></svg>导出牌序</button>
+      </div>
+      <p id="save-status" role="status" class="tiny"></p>
+      <details class="replay">
+        <summary>如何在 Blender 里回放？</summary>
+        <p>导出牌序后，在 Mac 上双击项目中 blender 文件夹里的「回放抽牌.command」，选中刚保存的 JSON 文件。牌序里只有 78 张牌的顺序、方向、切口、抽取位置和牌位名，不含问题或解读。</p>
+      </details>
+      <button id="again" class="gold">再问一个问题<svg><use href="#arrow"/></svg></button>
+    </section>
+  </main>
+  <footer>
+    <span><svg><use href="#lock"/></svg>解读在本机完成，手动保存后可回看</span>
+    <button id="watch"><svg><use href="#play"/></svg>观看 3D 演示</button>
+  </footer>
+</div>
+
+<dialog id="past" aria-labelledby="history-title">
+  <div class="dialog-top"><h2 id="history-title">我的解读</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+  <p class="tiny">仅保存在当前浏览器中。清除浏览器数据后，记录也会被删除。</p>
+  <div id="past-list"></div>
+</dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+  <h2 id="delete-title">删除这条解读？</h2><p>删除后无法恢复。</p>
+  <div class="actions"><button class="quiet" data-close>取消</button><button class="gold" id="delete-reading">删除</button></div>
+</dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title">重新开始？</h2><p>这次的牌序和抽牌进度会丢失。</p>
+  <div class="actions"><button class="quiet" data-close>继续本次</button><button class="gold" id="confirm-reset">重新开始</button></div>
+</dialog>
+<dialog id="film" aria-labelledby="demo-title">
+  <div class="dialog-top"><h2 id="demo-title">星图牌桌 · 3D 演示</h2><button class="icon" data-close aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+  <video controls playsinline preload="none" src="assets/preview.mp4"></video>
+  <p class="tiny">这是固定牌序的 Blender 演示。进入牌桌后，每一次洗牌都会重新生成牌序。</p>
+  <div class="actions"><a href="blender/Celestial.blend" download>Blender 工程 ↓</a><a href="blender/Deck.glb" download>GLB 模型 ↓</a></div>
+</dialog>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+__ENGINE__
+__RITUAL__
+const rig=__RIG__;
+__FAN_JS__
+__FLOW_JS__
+</script>
+</body>
+</html>

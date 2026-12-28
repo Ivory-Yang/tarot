@@ -1,6 +1,7 @@
 import json
 import unittest
 from build import compile_data, DATA, ROOT
+from bake_rig import bake_rig
 from evidence import evidence, render
 
 def draw(cid='C06',side='upright'):
@@ -18,9 +19,21 @@ class KnowledgeTests(unittest.TestCase):
 
     def test_files(self):
         self.assertEqual(self.data,json.loads((DATA/'tarot.json').read_text('utf8')))
-        html=(ROOT/'index.html').read_text('utf8')
-        self.assertEqual(self.data,json.loads(html.split('id="data">')[1].split('</script>')[0]))
+        for page in ('index.html', 'library.html'):
+            html=(ROOT/page).read_text('utf8')
+            self.assertEqual(self.data,json.loads(html.split('id="data">')[1].split('</script>')[0]))
+            self.assertIn((ROOT/'tools'/'reader.js').read_text('utf8'), html)
         self.assertEqual(7,len(self.data['sources']))
+
+    def test_interactive_build(self):
+        html=(ROOT/'index.html').read_text('utf8')
+        for file in ('flow.css', 'flow.js', 'ritual.js', 'fan.css', 'fan.js'):
+            self.assertIn((ROOT/'tools'/file).read_text('utf8'), html)
+        rig=bake_rig()
+        self.assertEqual(rig['count'],78)
+        self.assertEqual(len(rig['frames']),76)
+        self.assertTrue(all(len(frame)==3*78 for frame in rig['frames']))
+        self.assertEqual(json.dumps(rig,separators=(',', ':')),html.split('const rig=',1)[1].split(';',1)[0])
 
     def test_deck(self):
         ids={f'M{i:02}' for i in range(22)}|{f'{s}{i:02}' for s in 'WCSP' for i in range(1,15)}

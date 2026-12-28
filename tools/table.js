@@ -6,13 +6,14 @@ function createTarotTable(engine, kb, onRead, onExit) {
   const chosen = get('table-chosen'), fan = get('table-fan'), depth = get('cut-depth');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const active = new Set();
+  const deckFan = createDeckFan(fan);
   const pad = n => String(n).padStart(2, '0');
   const afterCut = ({deck, cut}) => deck.slice(cut).concat(deck.slice(0, cut));
   function selected(draw) {
     const order = afterCut(draw);
     return draw.picks.map(i => order[i]);
   }
-  let draw, question, spread, page, pageSize, fanWidth, run = 0;
+  let draw, question, spread, run = 0;
   const phase = () => table.dataset.phase;
   const focus = control => {
     if (dialog.open) control?.focus({preventScroll:true});
@@ -123,7 +124,7 @@ function createTarotTable(engine, kb, onRead, onExit) {
     stock.replaceChildren();
     prepareSlots();
     picking();
-    showPage(0, true);
+    deckFan.open();
     focus(fan.querySelector('button'));
   };
 
@@ -141,86 +142,19 @@ function createTarotTable(engine, kb, onRead, onExit) {
   }
   function picking() {
     const n = draw.picks.length;
-    stage('pick', 2, '第 '+(n+1)+' 张 · '+draw.slots[n], '已选 '+n+' / '+draw.slots.length+' 张。点选一张牌，可左右换组。');
+    stage('pick', 2, '第 '+(n+1)+' 张 · '+draw.slots[n], '已选 '+n+' / '+draw.slots.length+' 张。请从下方选一张牌。');
     Array.from(chosen.children).forEach((cell, i) => cell.classList.toggle('current',i===n));
   }
   function hasCard(i) {
     return i >= 0 && i < 78 && !draw.picks.includes(i);
   }
-  // Page the same unchanging fan so a touch target never shrinks to a sliver.
-  function showPage(which, animate = false) {
-    const width = fan.clientWidth;
-    // The dialog can be closed while the two packets are still moving.
-    // On reopening, layout is recalculated before taking any more picks.
-    fanWidth = width;
-    if (!width) return;
-    pageSize = width >= 630 ? 13 : 6;
-    page = Math.max(0, Math.min(which, 78/pageSize-1));
-    const from = page * pageSize, to = from + pageSize;
-    const size = Math.min(pageSize === 6 ? 102 : 113, width/(pageSize*.52+1.12));
-    const step = (width-size*1.58)/(pageSize-1);
-    const height = size*12/7;
-    fan.style.height = Math.ceil(height+size*.64+18)+'px';
-    fan.style.setProperty('--face',size+'px');
-    fan.replaceChildren();
-    for (let i = from; i < to; i++) {
-      if (!hasCard(i)) continue;
-      const x = i-from;
-      const t = 2*x/(pageSize-1)-1;
-      const angle = t*19;
-      const button = document.createElement('button');
-      button.dataset.pick = i;
-      button.setAttribute('aria-label','抽取第 '+(i+1)+' 张牌');
-      button.innerHTML = '<span class="table-back"></span>';
-      button.style.left = (size*.29 + step*x)+'px';
-      button.style.width = (i===to-1 ? size : step)+'px';
-      button.style.top = (18+size*(.06+t*t*.39))+'px';
-      button.style.setProperty('--angle',angle+'deg');
-      fan.append(button);
-      if (animate) motion(button, [
-        {transform:'translate('+(width/2-size*.79-step*x)+'px,-25px) scale(.85)',opacity:.1},
-        {transform:'translate(0,0) scale(1)',opacity:1}
-      ], 400+x*12);
-    }
-    get('table-range').textContent = pad(from+1)+' – '+pad(to)+'　/　78';
-    get('table-prev').disabled = from === 0;
-    get('table-next').disabled = to === 78;
-  }
-  function changePage(delta) {
-    if (phase() !== 'pick') return;
-    const trigger = document.activeElement;
-    showPage(page+delta, true);
-    if (trigger.disabled) focus(fan.querySelector('button'));
-  }
-  get('table-prev').onclick = () => changePage(-1);
-  get('table-next').onclick = () => changePage(1);
-  new ResizeObserver(() => requestAnimationFrame(() => {
-    if (phase() !== 'pick' || !dialog.open || fan.clientWidth === fanWidth) return;
-    const pos = document.activeElement.dataset.pick;
-    const index = pos === undefined ? (page*pageSize || 0) : Number(pos);
-    showPage(Math.floor(index/(fan.clientWidth >= 630 ? 13 : 6)));
-    if (pos !== undefined) focus(fan.querySelector('[data-pick="'+pos+'"]'));
-  })).observe(fan);
-  fan.onkeydown = event => {
-    const i = Number(event.target.dataset.pick);
-    const keys = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:77, PageUp:i-pageSize, PageDown:i+pageSize};
-    if (!Object.hasOwn(keys,event.key)) return;
-    event.preventDefault();
-    const delta = ['ArrowLeft','End','PageUp'].includes(event.key) ? -1 : 1;
-    let index = keys[event.key];
-    while (index >= 0 && index < 78 && !hasCard(index)) index+=delta;
-    if (!hasCard(index)) return;
-    if (Math.floor(index/pageSize) !== page) showPage(Math.floor(index/pageSize));
-    focus(fan.querySelector('[data-pick="'+index+'"]'));
-  };
   fan.onclick = event => {
     const source = event.target.closest('button[data-pick]');
     if (!source || phase() !== 'pick') return;
     const index = Number(source.dataset.pick);
     if (!hasCard(index)) return;
     const start = source.firstElementChild.getBoundingClientRect();
-    const next = source.nextElementSibling || source.previousElementSibling;
-    source.remove();
+    deckFan.take(source,event.detail===0);
     const n = draw.picks.length;
     draw.picks.push(index);
     const card = selected(draw)[n], cell = chosen.children[n];
@@ -240,7 +174,6 @@ function createTarotTable(engine, kb, onRead, onExit) {
       focus(get('table-flip'));
     } else {
       picking();
-      focus(next);
     }
     const dest = button.getBoundingClientRect(), scale = start.width/dest.width*.86;
     const dx = start.left-dest.left+(start.width-dest.width)/2;
@@ -327,7 +260,6 @@ function createTarotTable(engine, kb, onRead, onExit) {
       return;
     }
     draw = record;
-    page = 0;
     question = q;
     spread = id;
     get('trial-editor').hidden = true;

@@ -1,0 +1,42 @@
+/* The button stays still when its card is lifted, including along the edges. */
+#table-picking{position:relative;flex:1 1 0;width:100%;min-height:0}
+#table-fan{position:absolute;inset:0;isolation:isolate;touch-action:manipulation;user-select:none}
+#table-fan button[data-pick]{
+  position:absolute;display:grid;place-items:center;translate:-50% -50%;
+  width:var(--cell-width);height:var(--cell-height);min-width:0;min-height:0;
+  color:#fce0a3;cursor:pointer;padding:0;margin:0;outline:0;
+  border:0;background:none;box-shadow:none;transform:none;
+}
+#table-fan .fan-back{
+  pointer-events:none;display:block;position:relative;
+  width:var(--card-size);aspect-ratio:7/12;border-radius:6%/3.5%;
+  transform:rotate(var(--angle));transition:transform .18s,filter .18s,box-shadow .18s;
+  background:#101c34;overflow:hidden;
+  box-shadow:0 0 0 .7px #dba75c,0 1.5px 0 #ab793e,0 4px 7px #0105108c;
+}
+/* Sample the fine linework at twice the display size, independently of the label. */
+#table-fan .fan-back::before{
+  content:"";position:absolute;left:0;top:0;width:200%;height:200%;
+  transform-origin:0 0;transform:scale(.5) translateZ(0);border-radius:inherit;
+  background:url(assets/deck/back.png) center/100% 100%;
+}
+#table-fan i{
+  display:grid;place-items:center;position:absolute;top:5%;left:7%;
+  font:normal clamp(10px,calc(var(--card-size)*.25),15px)/1 Georgia,serif;
+  font-variant-numeric:tabular-nums;letter-spacing:0;background:#0c1930;
+  width:1.7em;height:1.7em;border-radius:50%;box-shadow:0 0 0 .8px #edc479cc;
+}
+#table-fan button:focus-visible,#table-fan button:hover{z-index:1}
+#table-fan button:focus-visible .fan-back{
+  outline:2px solid #ffde94;outline-offset:2px;
+  transform:translateY(-6%) rotate(var(--angle)) scale(1.08);
+}
+@media(hover:hover){
+  #table-fan button:hover .fan-back{
+    filter:brightness(1.12);transform:translateY(-7%) rotate(var(--angle)) scale(1.11);
+    box-shadow:0 0 0 1px #ffdf9e,0 6px 14px #020815ba,0 0 16px #ffe3ab73;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #table-fan .fan-back{transition:none}
+}
