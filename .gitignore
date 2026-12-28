@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.py[co]
+*.blend[0-9]*
+blender/replays/
+blender/renders/
+tarot-draw*.json

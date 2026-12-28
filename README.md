@@ -1,6 +1,12 @@
 # tarot
 
-# RWS 塔罗知识库 · 0.3
+# 星图牌桌与 RWS 塔罗知识库 · 0.4
+
+[在网页里抽牌](index.html)　·　[观看 3D 演示](assets/preview.mp4)　·　[打开 Blender 场景](blender/Celestial.blend)　·　[使用 GLB 牌组](blender/Deck.glb)
+
+在「试读牌阵」中确认问题，洗牌后选择切口，再从扇面中抽取牌阵需要的张数。最后可逐张翻开，查看解读并导出牌序。Mac 上双击 blender 文件夹里的「回放抽牌.command」即可选择牌序，在 Blender 中重现本次抽牌。[编辑、回放与构建说明](docs/blender.md)
+
+请保留 index.html 与 assets、blender 文件夹的相对位置。牌桌使用原创插画，知识库的画面观察按 RWS 参考图版描述。
 
 打开 [离线图鉴](index.html) 按牌名、编号或主题检索。选择正位或逆位，可分开查看图像观察、两种有来源的读法、编辑问题和推断边界。正文内置，核查外部原文时需要联网。
 
@@ -39,7 +45,7 @@ M00–M21 为大牌，力量 VIII、正义 XI。W、C、S、P 依次为权杖、
 
 ## 复现整套检查
 
-修改任一数据表、tools/reference.html 或 tools/reader.js 后运行。需要 Python 3.9+ 和 Node 18+，不需要额外软件包。
+修改任一数据表、页面模板或 tools 下的牌桌样式和脚本后运行。需要 Python 3.9+ 和 Node 18+，不需要额外软件包。
 
 ```sh
 python3 -B tools/build.py

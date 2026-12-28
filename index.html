@@ -64,17 +64,225 @@ textarea{display:block;resize:vertical;color:inherit;font:inherit;border:1px sol
 @media(max-width:530px){#slots li{grid-template-columns:24px 1fr;row-gap:1px}#slots small{grid-column:2}#practice .primary,#again{width:100%}}
 @media(max-width:760px){header>div{flex-wrap:wrap;gap:6px}header button{padding:7px 8px;font-size:13px}header h1{font-size:16px}header small{letter-spacing:.02em}#practice h2{font-size:22px}}
 @media(max-width:380px){header>div>div{width:100%}#try{margin-left:0}}
+/* Draw mode, reading illustrations and the interactive felt table. */
+#practice [hidden]{display:none!important}
+#draw-mode{margin:16px 0 0;padding:0;border:0;display:flex;gap:8px}
+#draw-mode legend{padding:0}
+#practice #draw-mode label{position:relative;flex:1;text-align:center;margin:7px 0 0}
+#draw-mode input{position:absolute;inset:0;margin:0;height:100%;opacity:0;cursor:pointer}
+#draw-mode span{display:block;border:1px solid #c7d0c7;padding:10px 4px;border-radius:9px;color:#415b54}
+#draw-mode :checked+span{background:#e3ede5;color:#164b42;border-color:#548076}
+#draw-mode :checked+span:before{content:"✓";margin-right:7px}
+#draw-mode :focus-visible+span{outline:3px solid #a46c29;outline-offset:2px}
+#out .item{display:flow-root}
+.reading-card{float:right;width:clamp(70px,14vw,106px);aspect-ratio:7/12;border-radius:6% / 3.5%;margin:5px 0 9px 16px;box-shadow:0 4px 10px #2a291327,0 0 0 1px #89754344}
+.inverted{transform:rotate(180deg)}
+#export-deck{margin:8px 0 0 8px;color:#295a50}
+#practice.on-table{
+  --gold:#e6c488;--mist:#b4cec3;--ivory:#fff5dc;
+  width:min(920px,96%);max-height:96dvh;padding:0 clamp(12px,3vw,36px) 22px;
+  color:var(--ivory);border:1px solid #9d885b;
+  background:
+    repeating-linear-gradient(32deg,#dfefd604 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-32deg,#010e1707 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 45% 43%,#21594e 0%,#13463e 41%,#0b342f 72%,#082a28);
+  box-shadow:inset 0 0 0 5px #152f2d66,inset 0 0 0 6px #b2985a54,0 20px 65px #0215167a;
+}
+#practice.on-table::backdrop{background:#091e1eb8;backdrop-filter:blur(5px)}
+#practice.on-table .row{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center;
+  background:linear-gradient(#0c312efc 65%,#0c312ee0);border-bottom:1px solid #dcc38336;
+  margin:0 calc(-1 * clamp(12px,3vw,36px));padding:9px clamp(12px,3vw,36px);z-index:5
+}
+#practice.on-table #ptitle{font-size:clamp(17px,4vw,21px);letter-spacing:.12em;font-weight:500}
+#practice.on-table .row button,#table-skip,.table-pager button{
+  font-size:14px;color:var(--mist);border:1px solid transparent;background:none;padding:7px 9px;min-height:40px
+}
+#practice.on-table #done{justify-self:end}
+#practice.on-table #table-exit{justify-self:start}
+#practice.on-table .row button:hover,#table-skip:hover,.table-pager button:not(:disabled):hover{color:var(--ivory);background:#f0d79913}
+#practice.on-table :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#table{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;min-height:clamp(480px,72dvh,634px);
+  text-align:center;line-height:1.5;overflow:clip;padding:0 4px 5px
+}
+#table-question{color:var(--mist);font-size:14px;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:13px 0 0}
+#table-steps{display:flex;justify-content:center;align-items:center;list-style:none;padding:0;margin:19px 0 12px;color:#a6c4b8;font-size:13px;letter-spacing:.12em}
+#table-steps li{display:flex;align-items:center;gap:5px}
+#table-steps li+li:before{content:"";width:clamp(14px,6vw,53px);height:1px;background:#dcbe794d;margin:0 3px 0 8px}
+#table-steps li[aria-current]{color:#ffe2a7;font-weight:600}
+#table-steps li[aria-current]:after{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 8px #f3d08b94}
+#table-step{font-size:clamp(22px,5vw,29px);font-weight:500;letter-spacing:.09em}
+#table-hint{color:#c3dbce;font-size:14px;margin:3px 0 0}
+#table .table-primary{
+  margin:10px 0 0;background:linear-gradient(120deg,#f6e3b4,#ddba76);color:#243931;
+  border:1px solid #ffe0a0;min-height:48px;min-width:178px;letter-spacing:.13em;
+  box-shadow:inset 0 0 0 3px #d4ab6940,0 6px 22px #041c1973;border-radius:24px;font-weight:600
+}
+#table .table-primary:hover{background:#f7e2aa}
+#table-skip{border-color:#efcc8b59;border-radius:28px;padding:8px 25px;margin:10px 0 12px}
+.orbit{
+  pointer-events:none;position:absolute;top:52%;left:50%;z-index:-1;
+  transform:translate(-50%,-50%);width:min(94%,485px);aspect-ratio:1;
+  border-radius:50%;border:1px solid #eacc852b;box-shadow:0 0 0 7px #0b2b2911,0 0 0 8px #ffdc911a
+}
+.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%}
+.orbit:before{
+  inset:3px;
+  background:repeating-conic-gradient(#ffdf9c60 0 .38deg,transparent .38deg 6deg);
+  mask:radial-gradient(closest-side,transparent calc(100% - 7px),black calc(100% - 6px));
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 7px),black calc(100% - 6px))
+}
+.orbit:after{inset:9%;border:1px solid #edce8426;box-shadow:0 0 0 3px #12393415,0 0 0 4px #fae0b21a}
+.orbit i{position:absolute;width:20px;height:20px;background:#e6cb8c8c;clip-path:polygon(50% 0,58% 41%,100% 50%,58% 59%,50% 100%,42% 59%,0 50%,42% 41%);transform:translate(-50%,-50%)}
+.orbit i:first-child{left:0;top:50%}.orbit i:nth-child(2){left:100%;top:50%}
+.orbit i:nth-child(3){left:14.65%;top:14.65%}.orbit i:last-child{left:85.35%;top:85.35%}
+#table-stock{
+  --stock:clamp(95px,min(30vw,19dvh),152px);
+  width:100%;height:calc(var(--stock) * 2.03);position:relative;margin:auto 0
+}
+#table-stock:before{
+  position:absolute;content:"";width:var(--stock);aspect-ratio:7/10;top:50%;left:50%;
+  background:#001410a8;filter:blur(18px);transform:translate(-45%,-30%) rotate(3deg)
+}
+.table-back,.turn-front{
+  display:block;aspect-ratio:7/12;border-radius:6% / 3.5%;
+  box-shadow:0 1px 0 #d8b679,0 2px 0 #765b39,0 4px 0 #d5b986,0 8px 13px #02151475;
+  background:#212943 url("assets/deck/back.png") center / 100% 100% no-repeat
+}
+.table-back:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(124deg,#ffffff1a,transparent 43%,#030d170e 75%,#0002);
+  box-shadow:inset 0 0 0 1px #f9dfac70
+}
+.packet-card{position:absolute;top:50%;left:50%;width:var(--stock);box-shadow:0 .5px #f7e8c0,0 1.7px #997248}
+#table[data-phase=cut] .packet-card{transition:transform .2s ease}
+#table-cutter{width:min(85%,385px)}
+#practice #table-cutter label{display:flex;justify-content:space-between;font-size:14px;margin:0;color:var(--mist)}
+#cut-label{color:var(--gold);font-variant-numeric:tabular-nums}
+#cut-depth{
+  appearance:none;-webkit-appearance:none;display:block;cursor:pointer;accent-color:var(--gold);
+  height:42px;margin:2px 0 0;border:0;padding:0;background:transparent;touch-action:pan-y
+}
+#cut-depth::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,var(--gold) var(--fraction),#98b7a5aa var(--fraction))}
+#cut-depth::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(to right,var(--gold) var(--fraction),#98b7a5aa var(--fraction))}
+#cut-depth::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#f6dba4;
+  box-shadow:inset 0 0 0 3px #c69957,0 2px 7px #04171499;border:2px solid #ffe8b1;margin-top:-9px
+}
+#cut-depth::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#f6dba4;border:2px solid #ffe8b1}
+#table-picking{margin:auto 0 0;width:100%}
+#table-fan{position:relative;width:100%;margin:0 auto;isolation:isolate}
+#table-fan button,#table-chosen button{border:none;background:none;padding:0;display:block;min-width:0;min-height:0}
+#table-fan button{position:absolute;height:calc(var(--face) * 12 / 7);border-radius:5px}
+#table-fan .table-back{
+  position:absolute;top:0;left:0;width:var(--face);transform:rotate(var(--angle));
+  box-shadow:-2px 3px 5px #00151999,0 1px #9b7958,0 2px #dbbe8c,0 8px 11px #061b1788;
+  transition:transform .22s ease,filter .2s ease
+}
+#table-fan button:focus-visible{outline:0;z-index:2}
+#table-fan button:focus-visible .table-back{
+  outline:2px solid #ffda90;outline-offset:3px;transform:translateY(-13px) rotate(var(--angle));filter:brightness(1.13)
+}
+@media(hover:hover){
+  #table-fan button:hover .table-back{transform:translateY(-13px) rotate(var(--angle));filter:brightness(1.13)}
+  #table-chosen .turn-card:enabled:hover{filter:brightness(1.2)}
+}
+.table-pager{display:flex;gap:15px;justify-content:center;align-items:center;margin:7px 0 3px}
+#table-range{font:16px Georgia,serif;color:var(--gold);letter-spacing:.09em;min-width:125px}
+.table-pager button{width:44px;height:44px;border-radius:50%;padding:0 0 4px;font:30px/1 Georgia,serif;color:var(--gold);border-color:#e7c48570}
+.table-pager button:disabled{opacity:.3;cursor:default}
+#table-chosen{
+  --slot:clamp(90px,min(32vw,17dvh),153px);
+  margin:auto 0;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));
+  width:min(100%,calc((var(--slot) + 12px) * var(--count)));gap:clamp(6px,2vw,16px);
+  padding:18px 0 12px
+}
+#table[data-phase=pick] #table-chosen{--slot:clamp(57px,9.6dvh,85px);padding-bottom:4px}
+.slot-frame{position:relative;width:100%;aspect-ratio:7/12;perspective:740px}
+.slot-number{
+  position:absolute;inset:0;display:grid;place-items:center;
+  border:1px dashed #e9ca8e59;color:#e6cc958c;
+  border-radius:6% / 3.5%;font:18px Georgia,serif;background:#10292227
+}
+.current .slot-number{color:#fff1bd;box-shadow:0 0 18px #ffe19a2b,inset 0 0 0 3px #ebcf8830;border:1px solid #f6d996}
+.slot-label{display:block;font-size:14px;margin-top:10px;color:var(--mist);line-height:1.3}
+.current .slot-label{color:#ffe4a9}
+.slot-name{font-family:"Songti SC",serif;font-size:clamp(15px,3.7vw,20px);color:#fff1cf;line-height:1.35;min-height:3.1em;margin-top:5px}
+.slot-name span{display:block;font:13px/1.3 "PingFang SC",sans-serif;color:var(--gold);letter-spacing:.12em;margin-top:4px}
+#table[data-phase=pick] .slot-name{display:none}
+.turn-card{position:absolute;inset:0;width:100%;height:100%;transform-style:preserve-3d}
+#table-chosen button:disabled{cursor:default;opacity:1}
+.turn-card .table-back,.turn-front{position:absolute;inset:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.turn-card .table-back{transform:translateZ(1px)}
+.turn-front{transform:rotateY(180deg) translateZ(1px);background:#ead9b0}
+.turn-front img{width:100%;height:100%;display:block;border-radius:inherit}
+.turn-card.open{transform:rotateY(180deg)}
+@media(max-width:610px){
+  #table:not([data-phase=pick]) #table-chosen:is([data-count="4"],[data-count="5"]){
+    --slot:clamp(72px,12dvh,113px);width:min(100%,calc(var(--slot)*3));gap:10px 6px;
+    grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:0
+  }
+  #table:not([data-phase=pick]) #table-chosen[data-count="4"]{width:min(100%,calc(var(--slot)*2));grid-template-columns:repeat(4,minmax(0,1fr))}
+  #table:not([data-phase=pick]) #table-chosen:is([data-count="4"],[data-count="5"]) .table-slot{grid-column:span 2}
+  #table:not([data-phase=pick]) #table-chosen[data-count="5"] .table-slot:nth-child(4){grid-column:2 / span 2}
+  #table[data-phase=pick] .slot-label{font-size:12px}
+  .slot-name{min-height:2.8em}
+  #table-steps{margin:14px 0 8px}
+  #table-hint{font-size:13px}
+}
+@media(max-height:700px){
+  #table{min-height:420px}
+  #table-question{margin-top:6px}
+  #table-steps{margin:8px 0 6px}
+  #table-chosen{padding-top:10px}
+  #table-step{font-size:21px}
+  #table .table-primary{margin-top:5px}
+  #practice.on-table{padding-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #table *,#table[data-phase=cut] .packet-card{transition:none!important}
+}
+
+header .actions{display:flex;gap:10px;align-items:center;margin-left:auto}
+#try{color:#153730;background:#f6dda3;border-color:#edd292;font-weight:600}
+#try:hover{background:#fff2cf}
+#film{padding:0;width:min(94vw,980px);overflow:auto;border-color:#aa955f;background:#0b2c2a;color:#f8ebd2}
+#film h2{font-size:20px}
+#film .row,#film footer{margin:0;padding:13px 20px}
+#film video{display:block;width:100%;max-height:70dvh;aspect-ratio:8/5;background:#071e21}
+#film footer,#film footer a{color:#cbddd1}
+#film footer a{color:#fcdbae;margin-right:1em;white-space:nowrap}
+#film button{color:inherit;border-color:#ccba8f73;background:transparent}
+.sheet{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.sheet .switch{margin-left:auto}
+.mini-card{width:84px;display:block;border-radius:5px;box-shadow:0 2px 7px #0c222d39}
+.edition{font-size:12px;color:#6c6b58;font-weight:400}
+@media(max-width:610px){
+ header .actions{width:100%;margin-top:6px;gap:8px}
+ header .actions button{flex:1;white-space:nowrap}
+ .sheet{gap:12px}.sheet .switch{margin-left:0}
+ .sheet>div:first-of-type{max-width:calc(100% - 86px)}
+ .mini-card{width:71px}
+}
 </style>
-<header><div><div><small>RIDER · WAITE · SMITH</small><h1>塔罗图鉴　牌面与出处</h1></div><button id="try">试读牌阵</button><button id="open">研究范围</button></div></header>
+<header><div><div><small>RIDER · WAITE · SMITH</small><h1>塔罗图鉴　牌面与出处</h1></div><div class="actions"><button id="try">试读牌阵</button><button id="watch">▷ 3D 演示</button><button id="open">研究范围</button></div></div></header>
 <main><aside><input type="search" id="query" aria-label="查牌" placeholder="搜牌名、编号或牌义">
 <select id="group" aria-label="分类"><option value="">全部牌组</option></select>
 <div id="count" class="meta" aria-live="polite"></div><nav aria-label="单牌索引"></nav></aside>
 <article aria-live="polite"></article></main>
 <dialog><div class="row"><h3>七本书的核读范围</h3><button id="close">关闭</button></div>
 <p>本版覆盖 78 张牌的正逆位。图像象征、作者比较和牌位建议由本项目整理。比较只涉及当前展示的读法。图版按原始朝向描述。点击来源可联网查证。</p><div id="sources"></div></dialog>
+<dialog id="film" aria-labelledby="film-title">
+<div class="row"><h2 id="film-title">星图牌桌 · Blender 演示</h2><button id="film-close">关闭</button></div>
+<video controls playsinline preload="none" src="assets/preview.mp4" aria-label="双叠交错洗牌、切牌交换、展扇、依次抽三张并翻开"></video>
+<footer>演示使用固定牌序。想自己选牌，请打开「试读牌阵」。<br>
+<a href="blender/Celestial.blend" download>完整 Blender 场景</a><a href="blender/Deck.glb" download>GLB 牌组动画</a></footer>
+</dialog>
 <dialog id="practice" aria-labelledby="ptitle">
-<div class="row"><h2 id="ptitle">试读牌阵</h2><button id="done">关闭</button></div>
-<p class="fine">写下一个问题，先看推荐牌阵和每个位置的含义，确认后再抽牌。问题只在本页处理。</p>
+<div class="row"><button id="table-exit" hidden>‹ 修改问题</button><h2 id="ptitle">试读牌阵</h2><button id="done">关闭</button></div>
+<div id="trial-editor">
+<p class="fine">写下一个问题，先看每个位置的含义，确认后再抽牌。问题只在本页处理。牌桌采用原创星图插画，图像解读沿用 RWS 原版图像。</p>
 <details id="trialbox"><summary>载入固定示例 · 读研选择、关系变化等</summary>
 <p>示例会替换输入框的内容。前两例保留过去、现在、未来的原牌位。</p>
 <button data-sample="3">读研方向</button> <button data-sample="4">关系变化</button>
@@ -87,13 +295,48 @@ textarea{display:block;resize:vertical;color:inherit;font:inherit;border:1px sol
 <div id="recommendation"></div>
 <div id="meaning"></div>
 <ol id="slots" aria-label="本次牌位顺序"></ol>
+<fieldset id="draw-mode">
+  <legend>抽牌方式</legend>
+  <label><input type="radio" name="draw-mode" id="mode-table" checked><span>牌桌抽牌</span></label>
+  <label><input type="radio" name="draw-mode" id="mode-quick"><span>快速抽牌</span></label>
+</fieldset>
 </div>
 <div id="guard" role="status"></div>
 <button id="deal" class="primary">检查问题</button>
 <div id="out" aria-live="polite"></div>
+</div>
+<div id="table" hidden>
+  <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p id="table-question"></p>
+  <ol id="table-steps" aria-label="抽牌进度">
+    <li>洗牌</li><li>切牌</li><li>选牌</li><li>翻牌</li>
+  </ol>
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <h3 id="table-step"></h3>
+    <p id="table-hint"></p>
+  </div>
+  <div id="table-stock" aria-hidden="true"></div>
+  <button id="table-skip" hidden>跳过动画</button>
+  <div id="table-cutter" hidden>
+    <label for="cut-depth">切牌位置 <output id="cut-label" for="cut-depth"></output></label>
+    <input type="range" min="1" max="77" value="39" id="cut-depth">
+    <button class="table-primary" id="table-cut">确认切牌</button>
+  </div>
+  <div id="table-chosen" hidden></div>
+  <div id="table-picking" hidden>
+    <div id="table-fan" role="group" aria-label="从左至右选牌，方向键移动，回车或空格抽取"></div>
+    <div class="table-pager">
+      <button id="table-prev" aria-label="上一组牌">‹</button>
+      <div id="table-range" aria-live="polite"></div>
+      <button id="table-next" aria-label="下一组牌">›</button>
+    </div>
+  </div>
+  <button class="table-primary" id="table-flip" hidden>全部翻开</button>
+  <button class="table-primary" id="table-read" hidden>查看解读</button>
+</div>
 </dialog>
 <script type="application/json"  id="data">{
-  "version": "0.3.0",
+  "version": "0.4.0",
   "contexts": {
     "主动": {
       "axis": "主动",
@@ -9450,6 +9693,361 @@ function createReader(kb) {
 }
 if(typeof module!=='undefined' && module.exports) module.exports=createReader;
 
+// The shuffled deck runs top to bottom. Picks retain their original, post-cut
+// indices even after a neighbouring card has been lifted out of the fan.
+function createTarotTable(engine, kb, onRead, onExit) {
+  const get = id => document.getElementById(id);
+  const table = get('table'), dialog = get('practice'), stock = get('table-stock');
+  const chosen = get('table-chosen'), fan = get('table-fan'), depth = get('cut-depth');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const active = new Set();
+  const pad = n => String(n).padStart(2, '0');
+  const afterCut = ({deck, cut}) => deck.slice(cut).concat(deck.slice(0, cut));
+  function selected(draw) {
+    const order = afterCut(draw);
+    return draw.picks.map(i => order[i]);
+  }
+  let draw, question, spread, page, pageSize, fanWidth, run = 0;
+  const phase = () => table.dataset.phase;
+  const focus = control => {
+    if (dialog.open) control?.focus({preventScroll:true});
+  };
+  function stage(name, step, title, hint) {
+    table.dataset.phase = name;
+    get('table-step').textContent = title;
+    get('table-hint').textContent = hint;
+    Array.from(get('table-steps').children).forEach((item, i) => {
+      item.classList.toggle('complete', i < step);
+      if (i === step) item.setAttribute('aria-current','step');
+      else item.removeAttribute('aria-current');
+    });
+    stock.hidden = step > 1;
+    chosen.hidden = step < 2;
+    get('table-skip').hidden = name !== 'shuffle';
+    get('table-cutter').hidden = name !== 'cut';
+    get('table-picking').hidden = name !== 'pick';
+    get('table-flip').hidden = name !== 'flip';
+    get('table-read').hidden = name !== 'read';
+  }
+
+  function motion(node, frames, duration) {
+    if (reduced.matches || !node.animate) return;
+    const animation = node.animate(frames, {duration, easing:'cubic-bezier(.33,.06,.22,1)'});
+    active.add(animation);
+    return animation.finished.catch(() => {}).finally(() => active.delete(animation));
+  }
+  function skipMotion() {
+    active.forEach(animation => animation.finish());
+  }
+  get('table-skip').onclick = skipMotion;
+  reduced.addEventListener?.('change', () => { if (reduced.matches) skipMotion(); });
+
+  // Each card has its own edge, shadow, pitch and trajectory. Rank 0 is on top.
+  function pose(rank, x = 0, y = 0, turn = 0, pitch = 25, yaw = 0) {
+    return 'translate(-50%,-50%) translate('+x+'%,'+(y+(rank-38.5)*.154)+'%) '+
+      'perspective(780px) rotateX('+pitch+'deg) rotateZ('+turn+'deg) rotateY('+yaw+'deg)';
+  }
+  async function shuffle() {
+    const token = run;
+    stage('shuffle', 0, '交错洗牌', '两叠各 39 张，依次交织成一副。');
+    focus(get('table-skip'));
+    const motions = draw.deck.map((_, i) => {
+      const card = document.createElement('div');
+      card.className = 'packet-card table-back';
+      stock.append(card);
+      const left = i % 2 === 0, d = left ? -1 : 1;
+      const start = Math.floor(i/2) + (left ? 0 : 39);
+      const edge = Math.floor(i/2) + 19;
+      const drop = .29 + (77-i)/78 * .34;
+      const split = pose(edge, d*70, -3, d*9, 30, -d*17);
+      const bottom = pose(i, d*13, -1, d*2);
+      const resting = pose(i);
+      card.style.zIndex = 78-i;
+      card.style.transform = resting;
+      return motion(card, [
+        {offset:0, transform:pose(start), zIndex:78-start},
+        {offset:.12, transform:pose(start,d*40,left?-10:4,d*5,28,-d*10), zIndex:78-start},
+        {offset:.24, transform:split, zIndex:78-i},
+        {offset:drop, transform:split},
+        {offset:drop+.095, transform:pose(i,d*38,-7,d*4,23,d*15)},
+        {offset:drop+.19, transform:bottom},
+        {offset:.84, transform:bottom},
+        {offset:1, transform:resting}
+      ], 2600);
+    });
+    await Promise.all(motions);
+    if (run !== token) return;
+    stage('cut', 1, '切开牌堆', '移动刻度选定位置，下叠将移到上方。');
+    depth.value = draw.cut;
+    previewCut();
+    focus(depth);
+  }
+  function previewCut() {
+    if (phase() !== 'cut') return;
+    draw.cut = Number(depth.value);
+    get('cut-label').textContent = '上叠 '+draw.cut+' 张　下叠 '+(78-draw.cut)+' 张';
+    depth.setAttribute('aria-valuetext', get('cut-label').textContent);
+    depth.style.setProperty('--fraction', (draw.cut-1)/76*100+'%');
+    Array.from(stock.children).forEach((card,i) => {
+      card.style.transform = i < draw.cut ? pose(i,-6,-1.9,-2) : pose(i,6,1.9,2);
+    });
+  }
+  depth.oninput = previewCut;
+  get('table-cut').onclick = async () => {
+    if (phase() !== 'cut') return;
+    const token = run;
+    previewCut();
+    stage('cutting', 1, '交换两叠牌', '切口下方的牌将成为新的顶牌。');
+    const motions = Array.from(stock.children, (card,i) => {
+      const d = i < draw.cut ? -1 : 1;
+      const dest = (i - draw.cut + 78) % 78;
+      const before = card.style.transform;
+      const side = pose(i,d*65,6*d,9*d,25,d*8);
+      card.style.zIndex = 78-dest;
+      card.style.transform = pose(dest);
+      return motion(card, [
+        {offset:0, transform:before, zIndex:78-i},
+        {offset:.38, transform:side, zIndex:78-i},
+        {offset:.46, transform:side, zIndex:78-dest},
+        {offset:.68, transform:pose(dest,d*43,-7*d,d*6,28,-d*8)},
+        {offset:1, transform:pose(dest)}
+      ], 1150);
+    });
+    await Promise.all(motions);
+    if (token !== run) return;
+    stock.replaceChildren();
+    prepareSlots();
+    picking();
+    showPage(0, true);
+    focus(fan.querySelector('button'));
+  };
+
+  function prepareSlots() {
+    chosen.style.setProperty('--count',draw.slots.length);
+    chosen.dataset.count = draw.slots.length;
+    draw.slots.forEach((slot, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'table-slot';
+      cell.innerHTML = '<div class="slot-frame"><span class="slot-number">'+pad(i+1)+'</span></div>'+
+        '<span class="slot-label"></span><div class="slot-name"></div>';
+      cell.querySelector('.slot-label').textContent = slot;
+      chosen.append(cell);
+    });
+  }
+  function picking() {
+    const n = draw.picks.length;
+    stage('pick', 2, '第 '+(n+1)+' 张 · '+draw.slots[n], '已选 '+n+' / '+draw.slots.length+' 张。点选一张牌，可左右换组。');
+    Array.from(chosen.children).forEach((cell, i) => cell.classList.toggle('current',i===n));
+  }
+  function hasCard(i) {
+    return i >= 0 && i < 78 && !draw.picks.includes(i);
+  }
+  // Page the same unchanging fan so a touch target never shrinks to a sliver.
+  function showPage(which, animate = false) {
+    const width = fan.clientWidth;
+    // The dialog can be closed while the two packets are still moving.
+    // On reopening, layout is recalculated before taking any more picks.
+    fanWidth = width;
+    if (!width) return;
+    pageSize = width >= 630 ? 13 : 6;
+    page = Math.max(0, Math.min(which, 78/pageSize-1));
+    const from = page * pageSize, to = from + pageSize;
+    const size = Math.min(pageSize === 6 ? 102 : 113, width/(pageSize*.52+1.12));
+    const step = (width-size*1.58)/(pageSize-1);
+    const height = size*12/7;
+    fan.style.height = Math.ceil(height+size*.64+18)+'px';
+    fan.style.setProperty('--face',size+'px');
+    fan.replaceChildren();
+    for (let i = from; i < to; i++) {
+      if (!hasCard(i)) continue;
+      const x = i-from;
+      const t = 2*x/(pageSize-1)-1;
+      const angle = t*19;
+      const button = document.createElement('button');
+      button.dataset.pick = i;
+      button.setAttribute('aria-label','抽取第 '+(i+1)+' 张牌');
+      button.innerHTML = '<span class="table-back"></span>';
+      button.style.left = (size*.29 + step*x)+'px';
+      button.style.width = (i===to-1 ? size : step)+'px';
+      button.style.top = (18+size*(.06+t*t*.39))+'px';
+      button.style.setProperty('--angle',angle+'deg');
+      fan.append(button);
+      if (animate) motion(button, [
+        {transform:'translate('+(width/2-size*.79-step*x)+'px,-25px) scale(.85)',opacity:.1},
+        {transform:'translate(0,0) scale(1)',opacity:1}
+      ], 400+x*12);
+    }
+    get('table-range').textContent = pad(from+1)+' – '+pad(to)+'　/　78';
+    get('table-prev').disabled = from === 0;
+    get('table-next').disabled = to === 78;
+  }
+  function changePage(delta) {
+    if (phase() !== 'pick') return;
+    const trigger = document.activeElement;
+    showPage(page+delta, true);
+    if (trigger.disabled) focus(fan.querySelector('button'));
+  }
+  get('table-prev').onclick = () => changePage(-1);
+  get('table-next').onclick = () => changePage(1);
+  new ResizeObserver(() => requestAnimationFrame(() => {
+    if (phase() !== 'pick' || !dialog.open || fan.clientWidth === fanWidth) return;
+    const pos = document.activeElement.dataset.pick;
+    const index = pos === undefined ? (page*pageSize || 0) : Number(pos);
+    showPage(Math.floor(index/(fan.clientWidth >= 630 ? 13 : 6)));
+    if (pos !== undefined) focus(fan.querySelector('[data-pick="'+pos+'"]'));
+  })).observe(fan);
+  fan.onkeydown = event => {
+    const i = Number(event.target.dataset.pick);
+    const keys = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:77, PageUp:i-pageSize, PageDown:i+pageSize};
+    if (!Object.hasOwn(keys,event.key)) return;
+    event.preventDefault();
+    const delta = ['ArrowLeft','End','PageUp'].includes(event.key) ? -1 : 1;
+    let index = keys[event.key];
+    while (index >= 0 && index < 78 && !hasCard(index)) index+=delta;
+    if (!hasCard(index)) return;
+    if (Math.floor(index/pageSize) !== page) showPage(Math.floor(index/pageSize));
+    focus(fan.querySelector('[data-pick="'+index+'"]'));
+  };
+  fan.onclick = event => {
+    const source = event.target.closest('button[data-pick]');
+    if (!source || phase() !== 'pick') return;
+    const index = Number(source.dataset.pick);
+    if (!hasCard(index)) return;
+    const start = source.firstElementChild.getBoundingClientRect();
+    const next = source.nextElementSibling || source.previousElementSibling;
+    source.remove();
+    const n = draw.picks.length;
+    draw.picks.push(index);
+    const card = selected(draw)[n], cell = chosen.children[n];
+    const button = document.createElement('button');
+    button.className = 'turn-card';
+    button.innerHTML = '<span class="table-back"></span><span class="turn-front"><img alt=""></span>';
+    const face = button.querySelector('img');
+    face.src = 'assets/deck/'+card.id+'.png';
+    if (card.side === 'reversed') face.className = 'inverted';
+    button.setAttribute('aria-label','翻开第 '+(n+1)+' 张 · '+draw.slots[n]);
+    button.disabled = true;
+    cell.classList.remove('current');
+    cell.querySelector('.slot-frame').replaceChildren(button);
+    if (draw.picks.length === draw.slots.length) {
+      stage('flip', 3, '翻开你的牌', '可逐张翻开，也可以一次翻开全部。');
+      chosen.querySelectorAll('button').forEach(b => b.disabled = false);
+      focus(get('table-flip'));
+    } else {
+      picking();
+      focus(next);
+    }
+    const dest = button.getBoundingClientRect(), scale = start.width/dest.width*.86;
+    const dx = start.left-dest.left+(start.width-dest.width)/2;
+    const dy = start.top-dest.top+(start.height-dest.height)/2;
+    motion(button.parentElement, [
+      {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},
+      {transform:'translate('+(dx*.5)+'px,'+(dy*.35)+'px) scale(1.18)',offset:.54},
+      {transform:'none'}
+    ], 510);
+  };
+
+  async function flip(buttons) {
+    if (phase() !== 'flip') return;
+    const token = run, cards = selected(draw);
+    const motions = buttons.map((button, j) => {
+      const cell = button.closest('.table-slot');
+      const n = Array.from(chosen.children).indexOf(cell);
+      const item = cards[n];
+      const name = kb.cards[item.id].name;
+      const side = item.side === 'reversed' ? '逆位' : '正位';
+      button.classList.add('open');
+      button.disabled = true;
+      button.setAttribute('aria-label',draw.slots[n]+' · '+name+' · '+side);
+      const label = cell.querySelector('.slot-name');
+      label.textContent = name;
+      const tag = document.createElement('span');
+      tag.textContent = side;
+      label.append(tag);
+      const pause = .075*j;
+      motion(label, [{opacity:0},{opacity:0,offset:.55+pause},{opacity:1}],610+j*85);
+      return motion(button, [
+        {transform:'rotateY(0)'},
+        {transform:'rotateY(0)',offset:pause},
+        {transform:'translateY(-8%) rotateY(90deg) scale(1.08)',offset:.47+pause},
+        {transform:'rotateY(180deg)'}
+      ],610+j*85);
+    });
+    if (!chosen.querySelector('button:not(.open)')) {
+      get('table-flip').disabled = true;
+      await Promise.all(motions);
+      if (token !== run) return;
+      stage('read', 3, '牌阵已展开', '从左到右，按照抽取顺序对应各个牌位。');
+      focus(get('table-read'));
+    } else {
+      focus(chosen.querySelector('button:not(.open)'));
+    }
+  }
+  chosen.onclick = event => {
+    const button = event.target.closest('button:not(.open)');
+    if (button) flip([button]);
+  };
+  get('table-flip').onclick = () => flip(Array.from(chosen.querySelectorAll('button:not(.open)')));
+
+  function close() {
+    run++;
+    active.forEach(animation => animation.cancel());
+    chosen.replaceChildren();
+    stock.replaceChildren();
+    fan.replaceChildren();
+    table.hidden = true;
+    delete table.dataset.phase;
+    dialog.classList.remove('on-table');
+    get('table-exit').hidden = true;
+    get('ptitle').textContent = '试读牌阵';
+    get('trial-editor').hidden = false;
+    get('table-question').textContent = '';
+    draw = question = spread = null;
+  }
+  get('table-exit').onclick = () => { close(); onExit(); };
+  get('table-read').onclick = () => {
+    if (phase() !== 'read') return;
+    const args = [question, spread, draw];
+    close();
+    onRead(...args);
+  };
+  function start(q, id, quick) {
+    const layout = kb.spreads[id];
+    const slots = layout.positions.map(position => position[0]);
+    // Generate the complete order and orientations exactly once, for either mode.
+    const record = {version:1, deck:engine.randomDeal(78), cut:39, picks:[], slots};
+    if (quick) {
+      record.picks = slots.map((_,i) => i);
+      onRead(q,id,record);
+      return;
+    }
+    draw = record;
+    page = 0;
+    question = q;
+    spread = id;
+    get('trial-editor').hidden = true;
+    get('ptitle').textContent = layout.name;
+    get('table-question').textContent = q;
+    get('table-flip').disabled = false;
+    get('table-exit').hidden = false;
+    dialog.classList.add('on-table');
+    dialog.scrollTop = 0;
+    table.hidden = false;
+    shuffle();
+  }
+  function download(record) {
+    const blob = new Blob([JSON.stringify(record,null,2)],{type:'application/json'});
+    const link = document.createElement('a');
+    link.download = 'tarot-draw.json';
+    link.href = URL.createObjectURL(blob);
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href),30000);
+  }
+  return {start, selected, download};
+}
+
 const $=s=>document.querySelector(s), kb=JSON.parse($('#data').textContent), cards=Object.values(kb.cards);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link=(r,label)=>'<a href="'+esc(r.url)+'" rel="noopener noreferrer" target="_blank">'+esc(label)+(r.page?' · 第 '+r.page+' 页':'')+' ↗</a>';
@@ -9459,6 +10057,12 @@ for (let g of new Set(cards.map(c=>c.group))) $('#group').add(new Option(g,g));
 $('#sources').innerHTML=Object.values(kb.sources).map(s=>'<section>'+link(s,s.title)+'<p class="meta">'+esc(s.author)+' · '+esc(s.material)+'</p>'+esc(s.use)+'</section>').join('');
 $('#open').onclick=()=>$('dialog').showModal();
 $('#close').onclick=()=>$('dialog').close();
+$('#watch').onclick=()=>{
+  $('#film').showModal();
+  $('#film video').play().catch(()=>{});
+};
+$('#film-close').onclick=()=>$('#film').close();
+$('#film').onclose=()=>$('#film video').pause();
 function show(id){
  current=id;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===current));
@@ -9468,9 +10072,9 @@ function show(id){
  const other=kb.cards[p.left===id?p.right:p.left];
  return '<details><summary>'+esc(p.focus)+'　与'+esc(other.name)+'比较</summary><p>'+esc(p.distinction)+'</p><button data-to="'+other.id+'">查阅'+esc(other.name)+' →</button></details>';
  }).join('');
- $('article').innerHTML='<div class="row"><div><div class="kicker">'+c.id+'　/　'+esc(c.group)+'</div><h2>'+esc(c.name)+'</h2><div class="serif">'+esc(c.en)+'</div></div>'+
+ $('article').innerHTML='<div class="sheet"><img class="mini-card'+(up?'':' inverted')+'" src="assets/deck/'+c.id+'.png" alt="星图版'+esc(c.name)+'"><div><div class="kicker">'+c.id+'　/　'+esc(c.group)+'</div><h2>'+esc(c.name)+'</h2><div class="serif">'+esc(c.en)+'</div><div class="edition">星图版 · 原创牌面</div></div>'+
  '<div class="switch"><button data-side="upright" aria-pressed="'+up+'">正位</button><button data-side="reversed" aria-pressed="'+!up+'">逆位</button></div></div>'+
- '<section><div class="row"><h3>画面观察</h3>'+link(c.scene.ref,'图版')+'</div><p>'+esc(c.scene.text)+'。</p><div class="label">图像象征 · 编辑观察，按原图方向</div>'+c.symbols.map(s=>'<div class="symbol"><b>'+esc(s.detail)+'</b>'+esc(s.interpretation)+'</div>').join('')+'</section>'+
+ '<section><div class="row"><h3>RWS 原版画面观察</h3>'+link(c.scene.ref,'图版')+'</div><p>'+esc(c.scene.text)+'。</p><div class="label">图像象征 · 编辑观察，按原图方向</div>'+c.symbols.map(s=>'<div class="symbol"><b>'+esc(s.detail)+'</b>'+esc(s.interpretation)+'</div>').join('')+'</section>'+
  '<section><div class="row"><h3>'+(up?'正位':'逆位')+'读法</h3><span class="meta">不同读法分别参考，不能拼成事件</span></div><div class="pair">'+refs+'</div>'+
  '<p class="comp"><b>两种读法的区别　</b>'+esc(a.comparison)+'</p>'+
  (id==='C02'&&!up?'<p class="meta">韦特此条见第三部第 4 节补遗，单牌主条目未单列逆位。</p>':'')+'</section>'+
@@ -9494,6 +10098,10 @@ $('article').onclick=e=>{let d=e.target.dataset;if(d.side){side=d.side;show(curr
  if(d.to||d.reset){current=d.to||'C06';side='upright';$('#query').value=$('#group').value='';filter();window.scrollTo(0,0)}};
 filter();
 const engine=createReader(kb), promptEl=$('#prompt'), layoutEl=$('#layout'), output=$('#out'), deal=$('#deal'), guard=$('#guard');
+const table=createTarotTable(engine,kb,finishReading,()=>{
+  resetTrial();
+  promptEl.focus();
+});
 const samples=[
   {q:'分手后他偶尔点赞，他还喜欢我吗？',spread:'path',cards:['C06','S02','M09']},
   {q:'老同事邀请我回原团队，回复前要考虑什么？',spread:'path',cards:['C06','S02','M09']},
@@ -9514,6 +10122,7 @@ function trialPlan(){
 
 function preview({advice,spread}){
   const chosen=kb.spreads[spread], suggested=kb.spreads[advice.spread];
+  $('#draw-mode').hidden=!!example;
   $('#selection').hidden=advice.status==='split';
   $('#recommendation').innerHTML='';
   $('#slots').innerHTML='';
@@ -9567,13 +10176,13 @@ $('#trialbox').onclick=e=>{
   $('#trialbox').open=false;
   $('#practice').scrollTop=0;
 };
-function display(r,q){
+function display(r,q,draw){
   const layout=kb.spreads[r.spread];
   const intro='<p class="kicker">'+esc(layout.name)+'　/　'+(example?'固定示例':'本次抽牌')+'</p><h3>'+esc(q)+'</h3>'+
     '<p class="answer">'+esc(r.direction)+'</p>';
   const detail=r.cards.map((c,i)=>{
     const title=esc(c.slot)+(c.option?' · '+esc(c.option):'');
-    return '<div class="item"><div class="meta"><span class="index">'+serial(i)+'</span><b>'+title+'</b>　'+esc(layout.positions[i][1])+'</div>'+
+    return '<div class="item"><img class="reading-card '+(c.side==='reversed'?'inverted':'')+'" src="assets/deck/'+c.id+'.png" alt=""><div class="meta"><span class="index">'+serial(i)+'</span><b>'+title+'</b>　'+esc(layout.positions[i][1])+'</div>'+
       '<h3>'+esc(c.name)+'<span class="orientation '+(c.side==='reversed'?'reverse':'')+'">'+orientation(c)+'</span></h3>'+
       '<p>'+esc(c.interpretation||c.text)+'</p>'+link(c.ref,names[c.ref.source])+'</div>';
   }).join('');
@@ -9583,12 +10192,25 @@ function display(r,q){
     (r.context?'<div class="reality"><b>现实核对</b><p>'+esc(r.context)+'</p></div>':'');
   output.innerHTML='<section>'+intro+detail+ending+'</section>'+
     (links?'<details><summary>查看组合依据 · '+r.links.length+' 组</summary>'+links+'</details>':'')+
-    '<p class="fine">牌位、组合与建议由本项目整理。点击每张牌下方的来源可联网核对原文。</p><button id="again">开始新问题</button>';
+    '<p class="fine">牌位、组合与建议由本项目整理。点击每张牌下方的来源可联网核对原文。</p><button id="again">开始新问题</button>'+
+    (draw?'<button id="export-deck">导出牌序</button><p class="fine">在 Mac 上双击项目 blender 文件夹里的「回放抽牌.command」，选择导出的 JSON，即可在 Blender 中重现这次抽牌。文件不包含问题和解读。</p>':'');
+  if(draw)$('#export-deck').onclick=()=>table.download(draw);
   $('#again').onclick=()=>{
     promptEl.value='';layoutEl.value='auto';resetTrial();
     promptEl.focus({preventScroll:true});$('#practice').scrollTop=0;
   };
   output.scrollIntoView({block:'start'});
+  output.tabIndex=-1;
+  output.focus({preventScroll:true});
+}
+function finishReading(q,spread,draw){
+  const fixed=()=>example.cards.map(code=>({id:code.slice(0,3),side:code.endsWith('-')?'reversed':'upright'}));
+  const r=engine.read(q,spread,draw?()=>table.selected(draw):fixed);
+  if(r.status!=='read'){guard.textContent=r.message;guard.className='';return}
+  checked=null;deal.hidden=true;
+  $('#draw-mode').hidden=true;
+  guard.textContent=example?'固定示例 · 本次未随机抽牌':'本次共抽取 '+r.cards.length+' 张牌';
+  display(r,q,draw);
 }
 deal.onclick=()=>{
   const {q,advice,spread}=trialPlan();
@@ -9605,11 +10227,7 @@ deal.onclick=()=>{
     deal.scrollIntoView({block:'nearest'});
     return;
   }
-  const fixed=()=>example.cards.map(code=>({id:code.slice(0,3),side:code.endsWith('-')?'reversed':'upright'}));
-  const r=engine.read(q,spread,example?fixed:engine.randomDeal);
-  if(r.status!=='read'){guard.textContent=r.message;guard.className='';return}
-  checked=null;deal.hidden=true;
-  guard.textContent=example?'固定示例 · 本次未随机抽牌':'本次共抽取 '+r.cards.length+' 张牌';
-  display(r,q);
+  if(example)finishReading(q,spread,null);
+  else table.start(q,spread,$('#mode-quick').checked);
 };
 </script></html>

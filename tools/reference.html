@@ -64,17 +64,46 @@ textarea{display:block;resize:vertical;color:inherit;font:inherit;border:1px sol
 @media(max-width:530px){#slots li{grid-template-columns:24px 1fr;row-gap:1px}#slots small{grid-column:2}#practice .primary,#again{width:100%}}
 @media(max-width:760px){header>div{flex-wrap:wrap;gap:6px}header button{padding:7px 8px;font-size:13px}header h1{font-size:16px}header small{letter-spacing:.02em}#practice h2{font-size:22px}}
 @media(max-width:380px){header>div>div{width:100%}#try{margin-left:0}}
+__TABLE_CSS__
+header .actions{display:flex;gap:10px;align-items:center;margin-left:auto}
+#try{color:#153730;background:#f6dda3;border-color:#edd292;font-weight:600}
+#try:hover{background:#fff2cf}
+#film{padding:0;width:min(94vw,980px);overflow:auto;border-color:#aa955f;background:#0b2c2a;color:#f8ebd2}
+#film h2{font-size:20px}
+#film .row,#film footer{margin:0;padding:13px 20px}
+#film video{display:block;width:100%;max-height:70dvh;aspect-ratio:8/5;background:#071e21}
+#film footer,#film footer a{color:#cbddd1}
+#film footer a{color:#fcdbae;margin-right:1em;white-space:nowrap}
+#film button{color:inherit;border-color:#ccba8f73;background:transparent}
+.sheet{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.sheet .switch{margin-left:auto}
+.mini-card{width:84px;display:block;border-radius:5px;box-shadow:0 2px 7px #0c222d39}
+.edition{font-size:12px;color:#6c6b58;font-weight:400}
+@media(max-width:610px){
+ header .actions{width:100%;margin-top:6px;gap:8px}
+ header .actions button{flex:1;white-space:nowrap}
+ .sheet{gap:12px}.sheet .switch{margin-left:0}
+ .sheet>div:first-of-type{max-width:calc(100% - 86px)}
+ .mini-card{width:71px}
+}
 </style>
-<header><div><div><small>RIDER · WAITE · SMITH</small><h1>塔罗图鉴　牌面与出处</h1></div><button id="try">试读牌阵</button><button id="open">研究范围</button></div></header>
+<header><div><div><small>RIDER · WAITE · SMITH</small><h1>塔罗图鉴　牌面与出处</h1></div><div class="actions"><button id="try">试读牌阵</button><button id="watch">▷ 3D 演示</button><button id="open">研究范围</button></div></div></header>
 <main><aside><input type="search" id="query" aria-label="查牌" placeholder="搜牌名、编号或牌义">
 <select id="group" aria-label="分类"><option value="">全部牌组</option></select>
 <div id="count" class="meta" aria-live="polite"></div><nav aria-label="单牌索引"></nav></aside>
 <article aria-live="polite"></article></main>
 <dialog><div class="row"><h3>七本书的核读范围</h3><button id="close">关闭</button></div>
 <p>本版覆盖 78 张牌的正逆位。图像象征、作者比较和牌位建议由本项目整理。比较只涉及当前展示的读法。图版按原始朝向描述。点击来源可联网查证。</p><div id="sources"></div></dialog>
+<dialog id="film" aria-labelledby="film-title">
+<div class="row"><h2 id="film-title">星图牌桌 · Blender 演示</h2><button id="film-close">关闭</button></div>
+<video controls playsinline preload="none" src="assets/preview.mp4" aria-label="双叠交错洗牌、切牌交换、展扇、依次抽三张并翻开"></video>
+<footer>演示使用固定牌序。想自己选牌，请打开「试读牌阵」。<br>
+<a href="blender/Celestial.blend" download>完整 Blender 场景</a><a href="blender/Deck.glb" download>GLB 牌组动画</a></footer>
+</dialog>
 <dialog id="practice" aria-labelledby="ptitle">
-<div class="row"><h2 id="ptitle">试读牌阵</h2><button id="done">关闭</button></div>
-<p class="fine">写下一个问题，先看推荐牌阵和每个位置的含义，确认后再抽牌。问题只在本页处理。</p>
+<div class="row"><button id="table-exit" hidden>‹ 修改问题</button><h2 id="ptitle">试读牌阵</h2><button id="done">关闭</button></div>
+<div id="trial-editor">
+<p class="fine">写下一个问题，先看每个位置的含义，确认后再抽牌。问题只在本页处理。牌桌采用原创星图插画，图像解读沿用 RWS 原版图像。</p>
 <details id="trialbox"><summary>载入固定示例 · 读研选择、关系变化等</summary>
 <p>示例会替换输入框的内容。前两例保留过去、现在、未来的原牌位。</p>
 <button data-sample="3">读研方向</button> <button data-sample="4">关系变化</button>
@@ -87,14 +116,50 @@ textarea{display:block;resize:vertical;color:inherit;font:inherit;border:1px sol
 <div id="recommendation"></div>
 <div id="meaning"></div>
 <ol id="slots" aria-label="本次牌位顺序"></ol>
+<fieldset id="draw-mode">
+  <legend>抽牌方式</legend>
+  <label><input type="radio" name="draw-mode" id="mode-table" checked><span>牌桌抽牌</span></label>
+  <label><input type="radio" name="draw-mode" id="mode-quick"><span>快速抽牌</span></label>
+</fieldset>
 </div>
 <div id="guard" role="status"></div>
 <button id="deal" class="primary">检查问题</button>
 <div id="out" aria-live="polite"></div>
+</div>
+<div id="table" hidden>
+  <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p id="table-question"></p>
+  <ol id="table-steps" aria-label="抽牌进度">
+    <li>洗牌</li><li>切牌</li><li>选牌</li><li>翻牌</li>
+  </ol>
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <h3 id="table-step"></h3>
+    <p id="table-hint"></p>
+  </div>
+  <div id="table-stock" aria-hidden="true"></div>
+  <button id="table-skip" hidden>跳过动画</button>
+  <div id="table-cutter" hidden>
+    <label for="cut-depth">切牌位置 <output id="cut-label" for="cut-depth"></output></label>
+    <input type="range" min="1" max="77" value="39" id="cut-depth">
+    <button class="table-primary" id="table-cut">确认切牌</button>
+  </div>
+  <div id="table-chosen" hidden></div>
+  <div id="table-picking" hidden>
+    <div id="table-fan" role="group" aria-label="从左至右选牌，方向键移动，回车或空格抽取"></div>
+    <div class="table-pager">
+      <button id="table-prev" aria-label="上一组牌">‹</button>
+      <div id="table-range" aria-live="polite"></div>
+      <button id="table-next" aria-label="下一组牌">›</button>
+    </div>
+  </div>
+  <button class="table-primary" id="table-flip" hidden>全部翻开</button>
+  <button class="table-primary" id="table-read" hidden>查看解读</button>
+</div>
 </dialog>
 <script type="application/json"  id="data">__DATA__</script>
 <script>
 __ENGINE__
+__TABLE_JS__
 const $=s=>document.querySelector(s), kb=JSON.parse($('#data').textContent), cards=Object.values(kb.cards);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link=(r,label)=>'<a href="'+esc(r.url)+'" rel="noopener noreferrer" target="_blank">'+esc(label)+(r.page?' · 第 '+r.page+' 页':'')+' ↗</a>';
@@ -104,6 +169,12 @@ for (let g of new Set(cards.map(c=>c.group))) $('#group').add(new Option(g,g));
 $('#sources').innerHTML=Object.values(kb.sources).map(s=>'<section>'+link(s,s.title)+'<p class="meta">'+esc(s.author)+' · '+esc(s.material)+'</p>'+esc(s.use)+'</section>').join('');
 $('#open').onclick=()=>$('dialog').showModal();
 $('#close').onclick=()=>$('dialog').close();
+$('#watch').onclick=()=>{
+  $('#film').showModal();
+  $('#film video').play().catch(()=>{});
+};
+$('#film-close').onclick=()=>$('#film').close();
+$('#film').onclose=()=>$('#film video').pause();
 function show(id){
  current=id;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===current));
@@ -113,9 +184,9 @@ function show(id){
  const other=kb.cards[p.left===id?p.right:p.left];
  return '<details><summary>'+esc(p.focus)+'　与'+esc(other.name)+'比较</summary><p>'+esc(p.distinction)+'</p><button data-to="'+other.id+'">查阅'+esc(other.name)+' →</button></details>';
  }).join('');
- $('article').innerHTML='<div class="row"><div><div class="kicker">'+c.id+'　/　'+esc(c.group)+'</div><h2>'+esc(c.name)+'</h2><div class="serif">'+esc(c.en)+'</div></div>'+
+ $('article').innerHTML='<div class="sheet"><img class="mini-card'+(up?'':' inverted')+'" src="assets/deck/'+c.id+'.png" alt="星图版'+esc(c.name)+'"><div><div class="kicker">'+c.id+'　/　'+esc(c.group)+'</div><h2>'+esc(c.name)+'</h2><div class="serif">'+esc(c.en)+'</div><div class="edition">星图版 · 原创牌面</div></div>'+
  '<div class="switch"><button data-side="upright" aria-pressed="'+up+'">正位</button><button data-side="reversed" aria-pressed="'+!up+'">逆位</button></div></div>'+
- '<section><div class="row"><h3>画面观察</h3>'+link(c.scene.ref,'图版')+'</div><p>'+esc(c.scene.text)+'。</p><div class="label">图像象征 · 编辑观察，按原图方向</div>'+c.symbols.map(s=>'<div class="symbol"><b>'+esc(s.detail)+'</b>'+esc(s.interpretation)+'</div>').join('')+'</section>'+
+ '<section><div class="row"><h3>RWS 原版画面观察</h3>'+link(c.scene.ref,'图版')+'</div><p>'+esc(c.scene.text)+'。</p><div class="label">图像象征 · 编辑观察，按原图方向</div>'+c.symbols.map(s=>'<div class="symbol"><b>'+esc(s.detail)+'</b>'+esc(s.interpretation)+'</div>').join('')+'</section>'+
  '<section><div class="row"><h3>'+(up?'正位':'逆位')+'读法</h3><span class="meta">不同读法分别参考，不能拼成事件</span></div><div class="pair">'+refs+'</div>'+
  '<p class="comp"><b>两种读法的区别　</b>'+esc(a.comparison)+'</p>'+
  (id==='C02'&&!up?'<p class="meta">韦特此条见第三部第 4 节补遗，单牌主条目未单列逆位。</p>':'')+'</section>'+
@@ -139,6 +210,10 @@ $('article').onclick=e=>{let d=e.target.dataset;if(d.side){side=d.side;show(curr
  if(d.to||d.reset){current=d.to||'C06';side='upright';$('#query').value=$('#group').value='';filter();window.scrollTo(0,0)}};
 filter();
 const engine=createReader(kb), promptEl=$('#prompt'), layoutEl=$('#layout'), output=$('#out'), deal=$('#deal'), guard=$('#guard');
+const table=createTarotTable(engine,kb,finishReading,()=>{
+  resetTrial();
+  promptEl.focus();
+});
 const samples=[
   {q:'分手后他偶尔点赞，他还喜欢我吗？',spread:'path',cards:['C06','S02','M09']},
   {q:'老同事邀请我回原团队，回复前要考虑什么？',spread:'path',cards:['C06','S02','M09']},
@@ -159,6 +234,7 @@ function trialPlan(){
 
 function preview({advice,spread}){
   const chosen=kb.spreads[spread], suggested=kb.spreads[advice.spread];
+  $('#draw-mode').hidden=!!example;
   $('#selection').hidden=advice.status==='split';
   $('#recommendation').innerHTML='';
   $('#slots').innerHTML='';
@@ -212,13 +288,13 @@ $('#trialbox').onclick=e=>{
   $('#trialbox').open=false;
   $('#practice').scrollTop=0;
 };
-function display(r,q){
+function display(r,q,draw){
   const layout=kb.spreads[r.spread];
   const intro='<p class="kicker">'+esc(layout.name)+'　/　'+(example?'固定示例':'本次抽牌')+'</p><h3>'+esc(q)+'</h3>'+
     '<p class="answer">'+esc(r.direction)+'</p>';
   const detail=r.cards.map((c,i)=>{
     const title=esc(c.slot)+(c.option?' · '+esc(c.option):'');
-    return '<div class="item"><div class="meta"><span class="index">'+serial(i)+'</span><b>'+title+'</b>　'+esc(layout.positions[i][1])+'</div>'+
+    return '<div class="item"><img class="reading-card '+(c.side==='reversed'?'inverted':'')+'" src="assets/deck/'+c.id+'.png" alt=""><div class="meta"><span class="index">'+serial(i)+'</span><b>'+title+'</b>　'+esc(layout.positions[i][1])+'</div>'+
       '<h3>'+esc(c.name)+'<span class="orientation '+(c.side==='reversed'?'reverse':'')+'">'+orientation(c)+'</span></h3>'+
       '<p>'+esc(c.interpretation||c.text)+'</p>'+link(c.ref,names[c.ref.source])+'</div>';
   }).join('');
@@ -228,12 +304,25 @@ function display(r,q){
     (r.context?'<div class="reality"><b>现实核对</b><p>'+esc(r.context)+'</p></div>':'');
   output.innerHTML='<section>'+intro+detail+ending+'</section>'+
     (links?'<details><summary>查看组合依据 · '+r.links.length+' 组</summary>'+links+'</details>':'')+
-    '<p class="fine">牌位、组合与建议由本项目整理。点击每张牌下方的来源可联网核对原文。</p><button id="again">开始新问题</button>';
+    '<p class="fine">牌位、组合与建议由本项目整理。点击每张牌下方的来源可联网核对原文。</p><button id="again">开始新问题</button>'+
+    (draw?'<button id="export-deck">导出牌序</button><p class="fine">在 Mac 上双击项目 blender 文件夹里的「回放抽牌.command」，选择导出的 JSON，即可在 Blender 中重现这次抽牌。文件不包含问题和解读。</p>':'');
+  if(draw)$('#export-deck').onclick=()=>table.download(draw);
   $('#again').onclick=()=>{
     promptEl.value='';layoutEl.value='auto';resetTrial();
     promptEl.focus({preventScroll:true});$('#practice').scrollTop=0;
   };
   output.scrollIntoView({block:'start'});
+  output.tabIndex=-1;
+  output.focus({preventScroll:true});
+}
+function finishReading(q,spread,draw){
+  const fixed=()=>example.cards.map(code=>({id:code.slice(0,3),side:code.endsWith('-')?'reversed':'upright'}));
+  const r=engine.read(q,spread,draw?()=>table.selected(draw):fixed);
+  if(r.status!=='read'){guard.textContent=r.message;guard.className='';return}
+  checked=null;deal.hidden=true;
+  $('#draw-mode').hidden=true;
+  guard.textContent=example?'固定示例 · 本次未随机抽牌':'本次共抽取 '+r.cards.length+' 张牌';
+  display(r,q,draw);
 }
 deal.onclick=()=>{
   const {q,advice,spread}=trialPlan();
@@ -250,11 +339,7 @@ deal.onclick=()=>{
     deal.scrollIntoView({block:'nearest'});
     return;
   }
-  const fixed=()=>example.cards.map(code=>({id:code.slice(0,3),side:code.endsWith('-')?'reversed':'upright'}));
-  const r=engine.read(q,spread,example?fixed:engine.randomDeal);
-  if(r.status!=='read'){guard.textContent=r.message;guard.className='';return}
-  checked=null;deal.hidden=true;
-  guard.textContent=example?'固定示例 · 本次未随机抽牌':'本次共抽取 '+r.cards.length+' 张牌';
-  display(r,q);
+  if(example)finishReading(q,spread,null);
+  else table.start(q,spread,$('#mode-quick').checked);
 };
 </script></html>

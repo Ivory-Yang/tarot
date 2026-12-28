@@ -42,7 +42,7 @@ def compile_data():
     nuances = {r['id']:r for r in rows('nuances')}
     contexts = {r['axis']:r for r in rows('contexts')}
     spreads = json.loads((DATA/'spreads.json').read_text('utf8'))
-    result = dict(version='0.3.0', contexts=contexts, spreads=spreads, deck='Rider–Waite–Smith', sources=sources,
+    result = dict(version='0.4.0', contexts=contexts, spreads=spreads, deck='Rider–Waite–Smith', sources=sources,
                   cards={}, links=list(rows('links')), contrasts=list(rows('contrasts')))
     def pdf(src, page):
         return dict(source=src, page=page, url=sources[src]['url']+'#page='+str(page))
@@ -90,5 +90,10 @@ if __name__=='__main__':
     raw=json.dumps(data, ensure_ascii=False, indent=2)+'\n'
     (DATA/'tarot.json').write_text(raw, encoding='utf8')
     template=(ROOT/'tools'/'reference.html').read_text('utf8')
-    (ROOT/'index.html').write_text(template.replace('__ENGINE__',(ROOT/'tools'/'reader.js').read_text('utf8')).replace('__DATA__',raw.replace('<',r'\u003c')), encoding='utf8')
+    for tag, file in [('__ENGINE__','reader.js'), ('__TABLE_JS__','table.js'), ('__TABLE_CSS__','table.css')]:
+        template=template.replace(tag,(ROOT/'tools'/file).read_text('utf8'))
+    for card in ['back', *data['cards']]:
+        if not (ROOT/'assets'/'deck'/(card+'.png')).is_file():
+            raise FileNotFoundError('Missing deck texture: '+card)
+    (ROOT/'index.html').write_text(template.replace('__DATA__',raw.replace('<',r'\u003c')), encoding='utf8')
     print(len(data['cards']), 'cards /', len(data['contrasts']), 'contrasts')
